@@ -482,6 +482,12 @@ namespace FIA_Biosum_Manager
                 frmMain.g_oUtils.WriteText(strDebugFile, "START: Populate List " + System.DateTime.Now.ToString() + "\r\n");
             string strFvsTreeListDb = frmMain.g_oFrmMain.frmProject.uc_project1.m_strProjectDirectory.Trim() + Tables.FVS.DefaultFVSTreeListDbFile;
             string strFvsTreeListConn = m_oDataMgr.GetConnectionString(strFvsTreeListDb) + ";datetimeformat=CurrentCulture";
+
+            if (! System.IO.File.Exists(strFvsTreeListDb))
+            {
+                MessageBox.Show($@"Variant packages cannot be listed because there is no {strFvsTreeListDb} file!", "FIA Biosum");
+                return;
+            }
             using (System.Data.SQLite.SQLiteConnection conn = new System.Data.SQLite.SQLiteConnection(strFvsTreeListConn))
             {
                 conn.Open();
@@ -489,6 +495,13 @@ namespace FIA_Biosum_Manager
                 string strRxPackage = "";
                 string strCount = "";
                 string strVariant = "";
+
+                // Check for FVS_CutTreeTvbc table
+                if (!m_oDataMgr.TableExist(conn, Tables.FVS.DefaultFVSCutTreeTvbcTableName))
+                {
+                    MessageBox.Show($@"Variant packages cannot be listed because the {Tables.FVS.DefaultFVSCutTreeTvbcTableName} is missing. Try re-running FVS Out.", "FIA Biosum");
+                    return;
+                }
 
                 // link to PRE_FVS_COMPUTE table
                 string strComputeDbPath = frmMain.g_oFrmMain.frmProject.uc_project1.m_strProjectDirectory.Trim() + Tables.FVS.DefaultFVSOutPrePostDbFile;
