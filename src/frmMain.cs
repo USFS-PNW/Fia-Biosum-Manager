@@ -3516,7 +3516,7 @@ namespace FIA_Biosum_Manager
                     using (System.Data.SQLite.SQLiteConnection conn = new System.Data.SQLite.SQLiteConnection(strConn))
                     {
                         conn.Open();
-                        if (!oDataMgr.TableExist(conn, Tables.Reference.DefaultBiosumReferenceVersionTableName))
+                        if (oDataMgr.TableExist(conn, Tables.Reference.DefaultBiosumReferenceVersionTableName))
                         {
                             oDataMgr.m_strSQL = "SELECT version_num FROM " + Tables.Reference.DefaultBiosumReferenceVersionTableName;
                             double dblVersion = oDataMgr.getSingleDoubleValueFromSQLQuery(conn, oDataMgr.m_strSQL, 
@@ -3527,7 +3527,6 @@ namespace FIA_Biosum_Manager
                             }
                         }
                     }
-                    oDataMgr = null;
                 }
                 if (bCopyDatabase == true)
                     // Copy it the database from the app install directory
