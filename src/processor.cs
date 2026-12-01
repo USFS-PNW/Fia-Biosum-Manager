@@ -96,7 +96,8 @@ namespace FIA_Biosum_Manager
                 if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
                     frmMain.g_oUtils.WriteText(m_strDebugFile, "DONE:" + System.DateTime.Now.ToString() + "\r\n\r\n");
                 strSQL = "SELECT z.biosum_cond_id, c.biosum_plot_id, z.rxCycle, z.rx, z.rxYear, z.dbh, z.tpa, " +
-                                "z.volCfNet, z.volTsGrs, z.drybio_ag, z.drybio_bole,z.FvsCreatedTree_YN, z.WOODLAND_YN, z.fvs_tree_id, " +
+                                "z.volCfNet, z.volcfnet_bark, z.volTsGrs, z.drybio_ag, z.drybio_bole, z.drybio_bole_bark, z.drybio_branch, " +
+                                "z.drybio_stem, z.drybio_stem_bark, z.drybio_stump, z.drybio_stump_bark, z.FvsCreatedTree_YN, z.WOODLAND_YN, z.fvs_tree_id, " +
                                 "z.fvs_species, z.volCfGrs, c.slope, c.elev, c.gis_yard_dist_ft " +
                                 "FROM " + Tables.FVS.DefaultFVSCutTreeTvbcTableName + " z, " +
                                 "(SELECT p.biosum_plot_id,p.gis_yard_dist_ft,p.elev,d.biosum_cond_id,d.slope FROM " +
@@ -142,6 +143,14 @@ namespace FIA_Biosum_Manager
                             {
                                 newTree.VolCfNet = Convert.ToDouble(SQLite.m_DataReader["volCfNet"]);
                             }
+                            if (SQLite.m_DataReader["volCfNet_Bark"] == System.DBNull.Value && (newTree.IsSapling || newTree.IsWoodlandSpecies))
+                            {
+                                newTree.VolCfNetBark = 0;
+                            }
+                            else
+                            {
+                                newTree.VolCfNetBark = Convert.ToDouble(SQLite.m_DataReader["volCfNet_Bark"]);
+                            }
                             // Special processing for saplings, woodland species where volCfGrs may be null
                             if (SQLite.m_DataReader["volCfGrs"] == System.DBNull.Value && (newTree.IsSapling || newTree.IsWoodlandSpecies))
                             {
@@ -169,11 +178,60 @@ namespace FIA_Biosum_Manager
                             {
                                 newTree.DryBioBole= Convert.ToDouble(SQLite.m_DataReader["drybio_bole"]);
                             }
+                            if (SQLite.m_DataReader["drybio_bole_bark"] == System.DBNull.Value && (newTree.IsSapling || newTree.IsWoodlandSpecies))
+                            {
+                                newTree.DryBioBoleBark = 0;
+                            }
+                            else
+                            {
+                                newTree.DryBioBoleBark = Convert.ToDouble(SQLite.m_DataReader["drybio_bole_bark"]);
+                            }
+                            if (SQLite.m_DataReader["drybio_branch"] == System.DBNull.Value && (newTree.IsSapling || newTree.IsWoodlandSpecies))
+                            {
+                                newTree.DryBioBranch = 0;
+                            }
+                            else
+                            {
+                                newTree.DryBioBranch = Convert.ToDouble(SQLite.m_DataReader["drybio_branch"]);
+                            }
+                            if (SQLite.m_DataReader["drybio_stem"] == System.DBNull.Value && (newTree.IsSapling || newTree.IsWoodlandSpecies))
+                            {
+                                newTree.DryBioStem = 0;
+                            }
+                            else
+                            {
+                                newTree.DryBioStem = Convert.ToDouble(SQLite.m_DataReader["drybio_stem"]);
+                            }
+                            if (SQLite.m_DataReader["drybio_stem_bark"] == System.DBNull.Value && (newTree.IsSapling || newTree.IsWoodlandSpecies))
+                            {
+                                newTree.DryBioStemBark = 0;
+                            }
+                            else
+                            {
+                                newTree.DryBioStemBark = Convert.ToDouble(SQLite.m_DataReader["drybio_stem_bark"]);
+                            }
+                            if (SQLite.m_DataReader["drybio_stump"] == System.DBNull.Value && (newTree.IsSapling || newTree.IsWoodlandSpecies))
+                            {
+                                newTree.DryBioStump = 0;
+                            }
+                            else
+                            {
+                                newTree.DryBioStump = Convert.ToDouble(SQLite.m_DataReader["drybio_stump"]);
+                            }
+                            if (SQLite.m_DataReader["drybio_stump_bark"] == System.DBNull.Value && (newTree.IsSapling || newTree.IsWoodlandSpecies))
+                            {
+                                newTree.DryBioStumpBark = 0;
+                            }
+                            else
+                            {
+                                newTree.DryBioStumpBark = Convert.ToDouble(SQLite.m_DataReader["drybio_stump_bark"]);
+                            }
                         }
                         catch (Exception e)
                         {
                             frmMain.g_oUtils.WriteText(m_strDebugFile, "loadTrees: Unable to load fvs_tree_id: " + newTree.FvsTreeId + " due to null values!\r\n");
                             frmMain.g_oUtils.WriteText(m_strDebugFile, "loadTrees: Process aborted for variant: " + p_strVariant + " rxPackage: " + p_strRxPackage + "!\r\n");
+                            SQLite.m_DataReader.Close();
                             string strErrorMessage = "Unable to process selected variant/package due to missing tree weights or volume! " +
                                                      "Please run 'Step 4 - Post-processing audit check' from the 'FVS Output Data' menu" +
                                                      " to identify the trees.";
@@ -1631,10 +1689,17 @@ namespace FIA_Biosum_Manager
             double _dblDbh;
             double _dblTpa;
             double _dblVolCfNet;
+            double _dblVolCfNetBark;
             double _dblVolCfGrs;
             double _dblVolTsGrs;
             double _dblDryBioAg;
             double _dblDryBioBole;
+            double _dblDryBioBoleBark;
+            double _dblDryBioBranch;
+            double _dblDryBioStem;
+            double _dblDryBioStemBark;
+            double _dblDryBioStump;
+            double _dblDryBioStumpBark;
             int _intSlope;
             string _strSpcd;
             bool _boolFvsCreatedTree;
@@ -1713,6 +1778,11 @@ namespace FIA_Biosum_Manager
                 get { return _dblVolCfNet; }
                 set { _dblVolCfNet = value; }
             }
+            public double VolCfNetBark
+            {
+                get { return _dblVolCfNetBark; }
+                set { _dblVolCfNetBark = value; }
+            }
             public double VolCfGrs
             {
                 get { return _dblVolCfGrs; }
@@ -1732,6 +1802,36 @@ namespace FIA_Biosum_Manager
             {
                 get { return _dblDryBioBole; }
                 set { _dblDryBioBole = value; }
+            }
+            public double DryBioBoleBark
+            {
+                get { return _dblDryBioBoleBark; }
+                set { _dblDryBioBoleBark = value; }
+            }
+            public double DryBioBranch
+            {
+                get { return _dblDryBioBranch; }
+                set { _dblDryBioBranch = value; }
+            }
+            public double DryBioStem
+            {
+                get { return _dblDryBioStem; }
+                set { _dblDryBioStem = value; }
+            }
+            public double DryBioStemBark
+            {
+                get { return _dblDryBioStemBark; }
+                set { _dblDryBioStemBark = value; }
+            }
+            public double DryBioStump
+            {
+                get { return _dblDryBioStump; }
+                set { _dblDryBioStump = value; }
+            }
+            public double DryBioStumpBark
+            {
+                get { return _dblDryBioStumpBark; }
+                set { _dblDryBioStumpBark = value; }
             }
             public int Slope
             {
