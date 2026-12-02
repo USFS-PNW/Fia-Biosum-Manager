@@ -1433,8 +1433,8 @@ namespace FIA_Biosum_Manager
                     "bapctile DOUBLE," +
                     "htg DOUBLE," +
                     "dg DOUBLE," +
-                    "wood_sg_adj INTEGER," +
-                    "bark_sg_adj INTEGER," +
+                    "wood_sg_adj DOUBLE," +
+                    "bark_sg_adj DOUBLE," +
                     "drybio_bole DOUBLE," +
                     "volcfsnd DOUBLE," +
                     "volcfgrs DOUBLE," +
@@ -1496,8 +1496,8 @@ namespace FIA_Biosum_Manager
                     "dg DOUBLE," +
                     "statuscd INTEGER," +
                     "decaycd INTEGER," +
-                    "wood_sg_adj INTEGER," +
-                    "bark_sg_adj INTEGER," +
+                    "wood_sg_adj DOUBLE," +
+                    "bark_sg_adj DOUBLE," +
                     "standing_dead_cd INTEGER," +
                     "drybio_bole double," +
                     "volcfsnd double," +
@@ -2077,8 +2077,8 @@ namespace FIA_Biosum_Manager
                     "dg DOUBLE," +
                     "statuscd INTEGER," +
                     "decaycd INTEGER," +
-                    "wood_sg_adj INTEGER," +
-                    "bark_sg_adj INTEGER," +
+                    "wood_sg_adj DOUBLE," +
+                    "bark_sg_adj DOUBLE," +
                     "standing_dead_cd INTEGER," +
                     "drybio_bole double," +
                     "volcfsnd double," +
@@ -2194,8 +2194,8 @@ namespace FIA_Biosum_Manager
                     "dg DOUBLE," +
                     "statuscd INTEGER," +
                     "decaycd INTEGER," +
-                    "wood_sg_adj INTEGER," +
-                    "bark_sg_adj INTEGER," +
+                    "wood_sg_adj DOUBLE," +
+                    "bark_sg_adj DOUBLE," +
                     "standing_dead_cd INTEGER," +
                     "drybio_bole double," +
                     "volcfsnd double," +

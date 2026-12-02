@@ -97,7 +97,8 @@ namespace FIA_Biosum_Manager
                     frmMain.g_oUtils.WriteText(m_strDebugFile, "DONE:" + System.DateTime.Now.ToString() + "\r\n\r\n");
                 strSQL = "SELECT z.biosum_cond_id, c.biosum_plot_id, z.rxCycle, z.rx, z.rxYear, z.dbh, z.tpa, " +
                                 "z.volCfNet, z.volcfnet_bark, z.volTsGrs, z.drybio_ag, z.drybio_bole, z.drybio_bole_bark, z.drybio_branch, " +
-                                "z.drybio_stem, z.drybio_stem_bark, z.drybio_stump, z.drybio_stump_bark, z.FvsCreatedTree_YN, z.WOODLAND_YN, z.fvs_tree_id, " +
+                                "z.drybio_stem, z.drybio_stem_bark, z.drybio_stump, z.drybio_stump_bark, z.wood_sg_adj, z.bark_sg_adj, " +
+                                "z.FvsCreatedTree_YN, z.WOODLAND_YN, z.fvs_tree_id, " +
                                 "z.fvs_species, z.volCfGrs, c.slope, c.elev, c.gis_yard_dist_ft " +
                                 "FROM " + Tables.FVS.DefaultFVSCutTreeTvbcTableName + " z, " +
                                 "(SELECT p.biosum_plot_id,p.gis_yard_dist_ft,p.elev,d.biosum_cond_id,d.slope FROM " +
@@ -128,6 +129,13 @@ namespace FIA_Biosum_Manager
                             newTree.RxYear = Convert.ToString(SQLite.m_DataReader["rxYear"]).Trim();
                             newTree.Dbh = Convert.ToDouble(SQLite.m_DataReader["dbh"]);
                             newTree.Tpa = Convert.ToDouble(SQLite.m_DataReader["tpa"]);
+                            // oven dry weights
+                            const double WATER_WEIGHT = 62.4;
+                            double woodSgAdj = Convert.ToDouble(SQLite.m_DataReader["wood_sg_adj"]);
+                            double barkSgAdj = Convert.ToDouble(SQLite.m_DataReader["bark_sg_adj"]);
+                            newTree.OdWgtWood = woodSgAdj * WATER_WEIGHT;
+                            newTree.OdWgtBark = barkSgAdj * WATER_WEIGHT;
+                            newTree.OdWgtBranch = (0.65 * newTree.OdWgtWood) + (0.35 * newTree.OdWgtBark);
                             string strIsWoodlandSpecies = Convert.ToString(SQLite.m_DataReader["WOODLAND_YN"]).Trim();
                             if (strIsWoodlandSpecies == "Y")
                             {
@@ -186,7 +194,7 @@ namespace FIA_Biosum_Manager
                             {
                                 newTree.DryBioBoleBark = Convert.ToDouble(SQLite.m_DataReader["drybio_bole_bark"]);
                             }
-                            if (SQLite.m_DataReader["drybio_branch"] == System.DBNull.Value && (newTree.IsSapling || newTree.IsWoodlandSpecies))
+                            if (SQLite.m_DataReader["drybio_branch"] == System.DBNull.Value && (newTree.IsWoodlandSpecies))
                             {
                                 newTree.DryBioBranch = 0;
                             }
@@ -194,7 +202,7 @@ namespace FIA_Biosum_Manager
                             {
                                 newTree.DryBioBranch = Convert.ToDouble(SQLite.m_DataReader["drybio_branch"]);
                             }
-                            if (SQLite.m_DataReader["drybio_stem"] == System.DBNull.Value && (newTree.IsSapling || newTree.IsWoodlandSpecies))
+                            if (SQLite.m_DataReader["drybio_stem"] == System.DBNull.Value && (newTree.IsWoodlandSpecies))
                             {
                                 newTree.DryBioStem = 0;
                             }
@@ -1710,6 +1718,9 @@ namespace FIA_Biosum_Manager
             int _intElev;
             double _dblYardingDistance;
             double _dblOdWgt;
+            double _dblOdWgtWood;
+            double _dblOdWgtBark;
+            double _dblOdWgtBranch;
             double _dblDryToGreen;
             double _dblMerchVolCfPa;
             double _dblMerchWtGtPa;
@@ -1882,6 +1893,21 @@ namespace FIA_Biosum_Manager
             {
                 get { return _dblOdWgt; }
                 set { _dblOdWgt = value; }
+            }
+            public double OdWgtWood
+            {
+                get { return _dblOdWgtWood; }
+                set { _dblOdWgtWood = value; }
+            }
+            public double OdWgtBark
+            {
+                get { return _dblOdWgtBark; }
+                set { _dblOdWgtBark = value; }
+            }
+            public double OdWgtBranch
+            {
+                get { return _dblOdWgtBranch; }
+                set { _dblOdWgtBranch = value; }
             }
             public double DryToGreen
             {
