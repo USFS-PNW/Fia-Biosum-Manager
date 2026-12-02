@@ -3277,11 +3277,21 @@ namespace FIA_Biosum_Manager
                        " merchWtGt double," +
                        " nonMerchWtGt double," +
                        " drybio_bole double," +
+                       " drybio_bole_bark double," +
+                       " drybio_branch double," +
+                       " drybio_stem double," +
+                       " drybio_stem_bark double," +
+                       " drybio_stump double," +
+                       " drybio_stump_bark double," +
                        " drybio_ag double," +
                        " volCfNet double," +
+                       " volcfnet_bark  double," +
                        " volCfGrs double," +
                        " volTsGrs double," +
-                       " odWgt double," +
+                       " voltsgrs_bark double," +
+                       " odWgtWood double," +
+                       " odWgtBark double," +
+                       " odWgtBranch double," +
                        " dryToGreen double, " +
                        " tpa double, " +
                        " dbh double, " +

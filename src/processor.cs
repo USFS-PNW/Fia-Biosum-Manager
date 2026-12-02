@@ -96,7 +96,7 @@ namespace FIA_Biosum_Manager
                 if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
                     frmMain.g_oUtils.WriteText(m_strDebugFile, "DONE:" + System.DateTime.Now.ToString() + "\r\n\r\n");
                 strSQL = "SELECT z.biosum_cond_id, c.biosum_plot_id, z.rxCycle, z.rx, z.rxYear, z.dbh, z.tpa, " +
-                                "z.volCfNet, z.volcfnet_bark, z.volTsGrs, z.drybio_ag, z.drybio_bole, z.drybio_bole_bark, z.drybio_branch, " +
+                                "z.volCfNet, z.volcfnet_bark, z.volTsGrs, z.voltsgrs_bark, z.drybio_ag, z.drybio_bole, z.drybio_bole_bark, z.drybio_branch, " +
                                 "z.drybio_stem, z.drybio_stem_bark, z.drybio_stump, z.drybio_stump_bark, z.wood_sg_adj, z.bark_sg_adj, " +
                                 "z.FvsCreatedTree_YN, z.WOODLAND_YN, z.fvs_tree_id, " +
                                 "z.fvs_species, z.volCfGrs, c.slope, c.elev, c.gis_yard_dist_ft " +
@@ -175,6 +175,14 @@ namespace FIA_Biosum_Manager
                             else
                             {
                                 newTree.VolTsGrs = Convert.ToDouble(SQLite.m_DataReader["volTsGrs"]);
+                            }
+                            if (SQLite.m_DataReader["voltsgrs_bark"] == System.DBNull.Value && !newTree.IsWoodlandSpecies)
+                            {
+                                newTree.VolTsGrsBark = 0;
+                            }
+                            else
+                            {
+                                newTree.VolTsGrsBark = Convert.ToDouble(SQLite.m_DataReader["voltsgrs_bark"]);
                             }
                             newTree.DryBioAg = Convert.ToDouble(SQLite.m_DataReader["drybio_ag"]);
                             // Special processing for saplings, woodland species where drybio_bole may be null
@@ -635,13 +643,18 @@ namespace FIA_Biosum_Manager
 
                             SQLite.m_strSQL = "INSERT INTO " + strTableName + " " +
                             "(rxcycle, cn, fvs_tree_id, biosum_cond_id, biosum_plot_id, spcd, merchWtGt, nonMerchWtGt, drybio_bole, " +
-                            "drybio_ag, volCfNet, volCfGrs, volTsGrs, odWgt, dryToGreen, tpa, dbh, species_group, " +
-                            "isSapling, isWoodland, isCull, diam_group, merch_value, merch_pct, chip_value, chip_pct, wood4_value, wood4_pct, " +
+                            "drybio_bole_bark, drybio_branch, drybio_stem, drybio_stem_bark, drybio_stump, drybio_stump_bark, " +
+                            "drybio_ag, volCfNet, volcfnet_bark, volCfGrs, volTsGrs, voltsgrs_bark, odWgtWood, odWgtBark, " +
+                            "odWgtBranch, dryToGreen, tpa, dbh, species_group, isSapling, isWoodland," +
+                            "isCull, diam_group, merch_value, merch_pct, chip_value, chip_pct, wood4_value, wood4_pct, " +
                             "wood5_value, wood5_pct,  wood6_value, wood6_pct, opcost_type, biosum_category)" +
                             "VALUES ('" + nextTree.RxCycle + "','" + strTempCn + "', '" + strTempTree + "', '" + nextTree.CondId + "', '" + nextTree.PlotId + "', " +
                             nextTree.SpCd + ", " + nextTree.MerchWtGtPa + ", " + nextTree.NonMerchWtGtPa + ", " + nextTree.DryBioBole + ", " +
-                            nextTree.DryBioAg + ", " + nextTree.VolCfNet + ", " + nextTree.VolCfGrs + ", " + nextTree.VolTsGrs + ", " + nextTree.OdWgt +
-                            ", " + nextTree.DryToGreen + ", " + nextTree.Tpa + ", " + nextTree.Dbh + ", " + nextTree.SpeciesGroup + ", " +
+                            nextTree.DryBioBoleBark + ", " + nextTree.DryBioBranch + ", " + nextTree.DryBioStem + ", " + nextTree.DryBioStemBark + ", " +
+                            nextTree.DryBioStump + ", " + nextTree.DryBioStumpBark + ", " + 
+                            nextTree.DryBioAg + ", " + nextTree.VolCfNet + ", " + nextTree.VolCfNetBark + ", " + nextTree.VolCfGrs + 
+                            ", " + nextTree.VolTsGrs + ", " + nextTree.VolTsGrsBark + ", " + nextTree.OdWgtWood + ", " + nextTree.OdWgtBark + ", " + nextTree.OdWgtBranch + ", " +
+                            nextTree.DryToGreen + ", " + nextTree.Tpa + ", " + nextTree.Dbh + ", " + nextTree.SpeciesGroup + ", " +
                             nextTree.IsSapling + ", " + nextTree.IsWoodlandSpecies + ", " + nextTree.IsCull + ", " + nextTree.DiamGroup +
                             ", " + merchValue + ", " + merchPct + ", " + chipValue + ", " + chipPct + ", " +
                             wood4Value + ", " + wood4Pct + ", " + wood5Value + ", " + wood5Pct + ", " + wood6Value + ", " + wood6Pct + ", '" +
@@ -1700,6 +1713,7 @@ namespace FIA_Biosum_Manager
             double _dblVolCfNetBark;
             double _dblVolCfGrs;
             double _dblVolTsGrs;
+            double _dblVolTsGrsBark;
             double _dblDryBioAg;
             double _dblDryBioBole;
             double _dblDryBioBoleBark;
@@ -1803,6 +1817,11 @@ namespace FIA_Biosum_Manager
             {
                 get { return _dblVolTsGrs; }
                 set { _dblVolTsGrs = value; }
+            }
+            public double VolTsGrsBark
+            {
+                get { return _dblVolTsGrsBark; }
+                set { _dblVolTsGrsBark = value; }
             }
             public double DryBioAg
             {
