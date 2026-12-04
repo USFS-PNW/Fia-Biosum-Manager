@@ -4062,14 +4062,47 @@ namespace FIA_Biosum_Manager
                 return strSql;
             }
 
-            public static string AddChippingCosts(string p_strEconByRxCycleWorkTable, 
+            public static string AddChippingCostsCycle1(string p_strEconByRxCycleWorkTable, 
                 string p_strWoodType, string p_strOpcostCostsTable)
             {
                 string strSql = $@"UPDATE {p_strEconByRxCycleWorkTable} 
                                 SET harvest_onsite_cost_dpa = harvest_onsite_cost_dpa + (((0.0015 * 
                                 {p_strWoodType}_wt_gt * 2000) / 60) * {p_strOpcostCostsTable}.DefaultCPH) 
                                 FROM opcost_ref.{p_strOpcostCostsTable} WHERE use{p_strWoodType} = 'H' 
-                                AND {p_strOpcostCostsTable}.Machine = 'Chipper'";
+                                AND {p_strOpcostCostsTable}.Machine = 'Chipper' AND rxcycle = '1'";
+                return strSql;
+            }
+            public static string AddChippingCostsCycle2(string p_strEconByRxCycleWorkTable,
+                string p_strWoodType, string p_strOpcostCostsTable, string p_strOperatingEscalator)
+            {
+                string strSql = $@"UPDATE {p_strEconByRxCycleWorkTable} 
+                                SET harvest_onsite_cost_dpa = harvest_onsite_cost_dpa + (((0.0015 * 
+                                {p_strWoodType}_wt_gt * 2000) / 60) * {p_strOpcostCostsTable}.DefaultCPH *
+                                {p_strOperatingEscalator}) 
+                                FROM opcost_ref.{p_strOpcostCostsTable} WHERE use{p_strWoodType} = 'H' 
+                                AND {p_strOpcostCostsTable}.Machine = 'Chipper' AND rxcycle = '2'";
+                return strSql;
+            }
+            public static string AddChippingCostsCycle3(string p_strEconByRxCycleWorkTable,
+                string p_strWoodType, string p_strOpcostCostsTable, string p_strOperatingEscalator)
+            {
+                string strSql = $@"UPDATE {p_strEconByRxCycleWorkTable} 
+                                SET harvest_onsite_cost_dpa = harvest_onsite_cost_dpa + (((0.0015 * 
+                                {p_strWoodType}_wt_gt * 2000) / 60) * {p_strOpcostCostsTable}.DefaultCPH *
+                                {p_strOperatingEscalator}) 
+                                FROM opcost_ref.{p_strOpcostCostsTable} WHERE use{p_strWoodType} = 'H' 
+                                AND {p_strOpcostCostsTable}.Machine = 'Chipper' AND rxcycle = '3'";
+                return strSql;
+            }
+            public static string AddChippingCostsCycle4(string p_strEconByRxCycleWorkTable,
+                string p_strWoodType, string p_strOpcostCostsTable, string p_strOperatingEscalator)
+            {
+                string strSql = $@"UPDATE {p_strEconByRxCycleWorkTable} 
+                                SET harvest_onsite_cost_dpa = harvest_onsite_cost_dpa + (((0.0015 * 
+                                {p_strWoodType}_wt_gt * 2000) / 60) * {p_strOpcostCostsTable}.DefaultCPH *
+                                {p_strOperatingEscalator}) 
+                                FROM opcost_ref.{p_strOpcostCostsTable} WHERE use{p_strWoodType} = 'H' 
+                                AND {p_strOpcostCostsTable}.Machine = 'Chipper' AND rxcycle = '4'";
                 return strSql;
             }
 
