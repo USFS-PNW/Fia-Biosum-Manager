@@ -7677,7 +7677,25 @@ namespace FIA_Biosum_Manager
                     frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
                 p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
 
-                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCosts(m_strEconByRxWorkTableName, "merch", "opcost_cost_ref");
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle1(m_strEconByRxWorkTableName, "merch", "opcost_cost_ref");
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle2(m_strEconByRxWorkTableName, "merch", "opcost_cost_ref",
+                    m_oProcessorScenarioItem.m_oEscalators.OperatingCostsCycle2);
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle3(m_strEconByRxWorkTableName, "merch", "opcost_cost_ref",
+                    m_oProcessorScenarioItem.m_oEscalators.OperatingCostsCycle3);
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle4(m_strEconByRxWorkTableName, "merch", "opcost_cost_ref",
+                    m_oProcessorScenarioItem.m_oEscalators.OperatingCostsCycle4);
                 if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
                     frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
                 p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
@@ -7716,7 +7734,25 @@ namespace FIA_Biosum_Manager
                     frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
                 p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
 
-                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCosts(m_strEconByRxWorkTableName, "wood4", "opcost_cost_ref");
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle1(m_strEconByRxWorkTableName, "wwod4", "opcost_cost_ref");
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle2(m_strEconByRxWorkTableName, "wood4", "opcost_cost_ref",
+                    m_oProcessorScenarioItem.m_oEscalators.OperatingCostsCycle2);
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle3(m_strEconByRxWorkTableName, "wood4", "opcost_cost_ref",
+                    m_oProcessorScenarioItem.m_oEscalators.OperatingCostsCycle3);
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle4(m_strEconByRxWorkTableName, "wood4", "opcost_cost_ref",
+                    m_oProcessorScenarioItem.m_oEscalators.OperatingCostsCycle4);
                 if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
                     frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
                 p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
@@ -7755,7 +7791,25 @@ namespace FIA_Biosum_Manager
                     frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
                 p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
 
-                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCosts(m_strEconByRxWorkTableName, "wood5", "opcost_cost_ref");
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle1(m_strEconByRxWorkTableName, "wood5", "opcost_cost_ref");
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle2(m_strEconByRxWorkTableName, "wood5", "opcost_cost_ref",
+                    m_oProcessorScenarioItem.m_oEscalators.OperatingCostsCycle2);
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle3(m_strEconByRxWorkTableName, "wood5", "opcost_cost_ref",
+                    m_oProcessorScenarioItem.m_oEscalators.OperatingCostsCycle3);
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle4(m_strEconByRxWorkTableName, "wood5", "opcost_cost_ref",
+                    m_oProcessorScenarioItem.m_oEscalators.OperatingCostsCycle4);
                 if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
                     frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
                 p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
@@ -7794,7 +7848,25 @@ namespace FIA_Biosum_Manager
                     frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
                 p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
 
-                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCosts(m_strEconByRxWorkTableName, "wood6", "opcost_cost_ref");
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle1(m_strEconByRxWorkTableName, "wood6", "opcost_cost_ref");
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle2(m_strEconByRxWorkTableName, "wood6", "opcost_cost_ref",
+                    m_oProcessorScenarioItem.m_oEscalators.OperatingCostsCycle2);
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle3(m_strEconByRxWorkTableName, "wood6", "opcost_cost_ref",
+                    m_oProcessorScenarioItem.m_oEscalators.OperatingCostsCycle3);
+                if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
+                    frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
+                p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
+
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle4(m_strEconByRxWorkTableName, "wood6", "opcost_cost_ref",
+                    m_oProcessorScenarioItem.m_oEscalators.OperatingCostsCycle4);
                 if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
                     frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
                 p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
