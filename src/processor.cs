@@ -466,10 +466,7 @@ namespace FIA_Biosum_Manager
                     // set tree species fields from treeSpecies dictionary
                     treeSpecies foundSpecies = dictTreeSpecies[nextTree.SpCd];
                     nextTree.SpeciesGroup = foundSpecies.SpeciesGroup;
-                    nextTree.OdWgt = foundSpecies.OdWgt;
                     nextTree.DryToGreen = foundSpecies.DryToGreen;
-                        //We set this when the tree is loaced 19-MAR-2026
-                    //nextTree.IsWoodlandSpecies = foundSpecies.IsWoodlandSpecies;
 
                     // set diameter group from diameter group list
                     foreach (treeDiamGroup nextGroup in listDiamGroups)
@@ -537,14 +534,7 @@ namespace FIA_Biosum_Manager
                     
                     //Assign OpCostTreeType
                     nextTree.TreeType = ChooseOpCostTreeType(nextTree);
-                    CalculateVolumeAndWeight(nextTree);
-
-                    //Dump OpCostTreeType in .csv format for validation
-                    //string strLogEntry = nextTree.Dbh + ", " + nextTree.Slope + ", " + nextTree.IsNonCommercial +
-                    //    ", " + nextTree.SpeciesGroup + ", " + nextTree.TreeType.ToString();
-                    //if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
-                    //    frmMain.g_oUtils.WriteText(m_strDebugFile, "loadTrees: OpCost tree type, " +
-                    //        strLogEntry + "\r\n");
+                    CalculateVolumeAndWeight(dictTreeSpecies, nextTree);
                 }
                 foreach (tree objTree in lstRemovetrees)
                 {
@@ -1357,14 +1347,16 @@ namespace FIA_Biosum_Manager
         {
             System.Collections.Generic.IDictionary<String, treeSpecies> dictTreeSpecies = 
                 new System.Collections.Generic.Dictionary<String, treeSpecies>();
-                string strSQL = "SELECT DISTINCT s.SPCD, s.SPECIES_GROUP, f.od_wgt, f.Dry_to_Green, f.WOODLAND_YN FROM " +
+                string strSQL = "SELECT DISTINCT s.SPCD, s.SPECIES_GROUP, f.Dry_to_Green, f.WOODLAND_YN," +
+                        "f.wdldMerchWoodPct, f.wdldMerchBarkPct, f.wdldBranchesPct FROM " +
                          p_strTreeSpeciesTableName + " t, " +
                          Tables.ProcessorScenarioRuleDefinitions.DefaultTreeSpeciesGroupsListTableName + " s, " +
                          Tables.ProcessorScenarioRun.DefaultFiaTreeSpeciesRefTableName + " f " +
                          "WHERE t.spcd = s.spcd AND t.spcd = f.spcd and f.spcd = s.spcd " +
                          "AND S.SPCD IS NOT NULL AND S.SPECIES_GROUP IS NOT NULL " +
                          "AND TRIM(UPPER(S.scenario_id)) = '" + m_strScenarioId.Trim().ToUpper() + "' " +
-                         "GROUP BY s.SPCD, s.SPECIES_GROUP, f.OD_WGT, f.Dry_to_Green, f.WOODLAND_YN";
+                         "GROUP BY s.SPCD, s.SPECIES_GROUP, f.Dry_to_Green, f.WOODLAND_YN," +
+                         "f.wdldMerchWoodPct, f.wdldMerchBarkPct, f.wdldBranchesPct";
                 SQLite.SqlQueryReader(SQLite.m_Connection, strSQL);
                 if (SQLite.m_DataReader.HasRows)
                 {
@@ -1380,7 +1372,6 @@ namespace FIA_Biosum_Manager
                             return null;
                         }
                         int intSpcGroup = Convert.ToInt32(SQLite.m_DataReader["SPECIES_GROUP"]);
-                        double dblOdWgt = Convert.ToDouble(SQLite.m_DataReader["OD_WGT"]);
                         double dblDryToGreen = Convert.ToDouble(SQLite.m_DataReader["Dry_to_Green"]);
                         string strIsWoodlandSpecies = Convert.ToString(SQLite.m_DataReader["WOODLAND_YN"]).Trim();
                         bool isWoodlandSpecies = false;
@@ -1388,7 +1379,12 @@ namespace FIA_Biosum_Manager
                         {
                             isWoodlandSpecies = true;
                         }
-                        treeSpecies nextTreeSpecies = new treeSpecies(strSpCd, intSpcGroup, dblOdWgt, dblDryToGreen, isWoodlandSpecies);
+                        int intWdldMerchWoodPct = Convert.ToInt32(SQLite.m_DataReader["wdldMerchWoodPct"]);
+                        int intWdldMerchBarkPct = Convert.ToInt32(SQLite.m_DataReader["wdldMerchBarkPct"]);
+                        int intWdldBranchesPct = Convert.ToInt32(SQLite.m_DataReader["wdldBranchesPct"]);
+
+                        treeSpecies nextTreeSpecies = new treeSpecies(strSpCd, intSpcGroup, dblDryToGreen, isWoodlandSpecies,
+                            intWdldMerchWoodPct, intWdldMerchBarkPct, intWdldBranchesPct);
                         dictTreeSpecies.Add(strSpCd, nextTreeSpecies);
                     }
                 }
@@ -1496,7 +1492,6 @@ namespace FIA_Biosum_Manager
                     }
                     string strHarvestMethodSteepSlope = Convert.ToString(SQLite.m_DataReader["HarvestMethodSteepSlope"]).Trim();
                     int intSaplingMerchAsPercentOfTotalVol = Convert.ToInt16(SQLite.m_DataReader["SaplingMerchAsPercentOfTotalVol"]);
-                    int intWoodlandMerchAsPercentOfTotalVol = Convert.ToInt16(SQLite.m_DataReader["WoodlandMerchAsPercentOfTotalVol"]);
                     int intCullPctThreshold = Convert.ToInt16(SQLite.m_DataReader["CullPctThreshold"]);
                     harvestMethod objHarvestMethodLowSlope = null;
                     harvestMethod objHarvestMethodSteepSlope = null;
@@ -1514,7 +1509,7 @@ namespace FIA_Biosum_Manager
                     returnVariables = new scenarioHarvestMethod(dblMinChipDbh, dblMinSmallLogDbh, dblMinLgLogDbh,
                         intMinSlopePct, dblMinDbhSteepSlope,
                         objHarvestMethodLowSlope, objHarvestMethodSteepSlope,
-                        intSaplingMerchAsPercentOfTotalVol, intWoodlandMerchAsPercentOfTotalVol, intCullPctThreshold, objHarvestMethodSelection);
+                        intSaplingMerchAsPercentOfTotalVol, intCullPctThreshold, objHarvestMethodSelection);
                 }
                 SQLite.m_DataReader.Close();
             }
@@ -1640,12 +1635,14 @@ namespace FIA_Biosum_Manager
             return returnType;
         }
 
-        private void CalculateVolumeAndWeight(tree p_tree)
+        private void CalculateVolumeAndWeight(System.Collections.Generic.IDictionary<string, treeSpecies> dictTreeSpecies,
+            tree p_tree)
         {
+            treeSpecies foundSpecies = dictTreeSpecies[p_tree.SpCd];
             //merchVolCfPa
             if (p_tree.IsWoodlandSpecies)
             {
-                p_tree.MerchVolCfPa = p_tree.VolTsGrs * ((double)m_scenarioHarvestMethod.WoodlandMerchAsPercentOfTotalVol / 100) * p_tree.Tpa;
+                p_tree.MerchVolCfPa = p_tree.VolTsGrs * ((double)foundSpecies.WdldMerchWoodPct / 100) * p_tree.Tpa;
             }
             else if (p_tree.IsSapling)
             {
@@ -1658,31 +1655,54 @@ namespace FIA_Biosum_Manager
             }
 
             //merchWtGtPa; Always calculate merchVolCfPa first because it's used in this equation
-            p_tree.MerchWtGtPa = p_tree.MerchVolCfPa * p_tree.OdWgt / p_tree.DryToGreen / 2000;
-            p_tree.MerchWtBdtPa = p_tree.MerchVolCfPa * p_tree.OdWgt / 2000;
+            //@ToDo: Breaking out between tree and bark. Temporarily using odWgtWood to compile
+            p_tree.MerchWtGtPa = p_tree.MerchVolCfPa * p_tree.OdWgtWood / p_tree.DryToGreen / 2000;
+            p_tree.MerchWtBdtPa = p_tree.MerchVolCfPa * p_tree.OdWgtWood / 2000;
 
             //nonMerchVolCfPa
             if (p_tree.IsWoodlandSpecies)
             {
-                p_tree.NonMerchVolCfPa = ((p_tree.DryBioAg * ((100 - (double)m_scenarioHarvestMethod.WoodlandMerchAsPercentOfTotalVol) / 100))
-                                         * p_tree.Tpa) / p_tree.OdWgt;
+                p_tree.NonMerchVolCfPa = ((p_tree.DryBioAg * ((100 - (double)foundSpecies.WdldBranchesPct) / 100))
+                                         * p_tree.Tpa) / p_tree.OdWgtBranch;
             }
             else if (p_tree.IsSapling)
             {
                 p_tree.NonMerchVolCfPa = ((p_tree.DryBioAg * ((100 - (double) m_scenarioHarvestMethod.SaplingMerchAsPercentOfTotalVol) / 100)) 
-                                         * p_tree.Tpa) / p_tree.OdWgt;
+                                         * p_tree.Tpa) / p_tree.OdWgtBranch;
             }
             else
             {
-                p_tree.NonMerchVolCfPa = ((p_tree.DryBioAg - p_tree.DryBioBole) * p_tree.Tpa) / p_tree.OdWgt;
+                p_tree.NonMerchVolCfPa = (((p_tree.DryBioStem - p_tree.DryBioStump - p_tree.DryBioBole) * p_tree.Tpa) / p_tree.OdWgtWood) +
+                    (((p_tree.DryBioStemBark - p_tree.DryBioStumpBark - p_tree.DryBioBoleBark) * p_tree.Tpa) / p_tree.OdWgtBark) +
+                    ((p_tree.DryBioBranch * p_tree.Tpa) / p_tree.OdWgtBranch);
+
             }
 
             //nonMerchWtGtPa
-            p_tree.NonMerchWtGtPa = p_tree.NonMerchVolCfPa * p_tree.OdWgt / p_tree.DryToGreen / 2000;
-            p_tree.NonMerchWtBdtPa = p_tree.NonMerchVolCfPa * p_tree.OdWgt / 2000;
+            if (p_tree.IsWoodlandSpecies)
+            {
+                p_tree.NonMerchWtGtPa = ((p_tree.DryBioAg * 
+                    ((double)foundSpecies.WdldBranchesPct / 100) * p_tree.Tpa) / p_tree.DryToGreen / 2000);
+                p_tree.NonMerchWtBdtPa =((p_tree.DryBioAg *
+                    ((double)foundSpecies.WdldBranchesPct / 100) * p_tree.Tpa) / 2000);
+            }
+            else if (p_tree.IsSapling)
+            {
+                p_tree.NonMerchWtGtPa = (p_tree.DryBioBranch * p_tree.Tpa)/p_tree.DryToGreen/2000;
+                p_tree.NonMerchWtBdtPa = (p_tree.DryBioBranch * p_tree.Tpa) / 2000;
+            }
+            else
+            {
+                p_tree.NonMerchWtGtPa = (((p_tree.DryBioStem - p_tree.DryBioStump - p_tree.DryBioBole) * p_tree.Tpa)
+                    / p_tree.DryToGreen / 2000) + (((p_tree.DryBioStemBark - p_tree.DryBioStumpBark - p_tree.DryBioBoleBark) * p_tree.Tpa)
+                    / p_tree.DryToGreen / 2000) + ((p_tree.DryBioBranch * p_tree.Tpa) / p_tree.DryToGreen / 2000);
+                p_tree.NonMerchWtBdtPa = (((p_tree.DryBioStem - p_tree.DryBioStump - p_tree.DryBioBole) * p_tree.Tpa)
+                    / 2000) + (((p_tree.DryBioStemBark - p_tree.DryBioStumpBark - p_tree.DryBioBoleBark) * p_tree.Tpa)
+                    / 2000) + ((p_tree.DryBioBranch * p_tree.Tpa) / 2000);
+            }
 
             //brushcut
-            p_tree.BrushCutVolCfPa = p_tree.DryBioAg * p_tree.Tpa / p_tree.OdWgt;
+            p_tree.BrushCutVolCfPa = p_tree.MerchWoodVolCfPa + p_tree.MerchBarkVolCfPa + p_tree.NonMerchVolCfPa;
             p_tree.BrushCutWtGtPa = (p_tree.DryBioAg * p_tree.Tpa / p_tree.DryToGreen) / 2000;
             p_tree.BrushCutWtBdtPa = (p_tree.DryBioAg * p_tree.Tpa) / 2000;
         }
@@ -1731,12 +1751,13 @@ namespace FIA_Biosum_Manager
             int _intDiamGroup;
             int _intElev;
             double _dblYardingDistance;
-            double _dblOdWgt;
             double _dblOdWgtWood;
             double _dblOdWgtBark;
             double _dblOdWgtBranch;
             double _dblDryToGreen;
             double _dblMerchVolCfPa;
+            double _dblMerchWoodVolCfPa;
+            double _dblMerchBarkVolCfPa;
             double _dblMerchWtGtPa;
             double _dblMerchWtBdtPa;
             double _dblBrushCutVolCfPa;
@@ -1908,11 +1929,6 @@ namespace FIA_Biosum_Manager
                 get { return _dblYardingDistance; }
                 set { _dblYardingDistance = value; }
             }
-            public double OdWgt
-            {
-                get { return _dblOdWgt; }
-                set { _dblOdWgt = value; }
-            }
             public double OdWgtWood
             {
                 get { return _dblOdWgtWood; }
@@ -1937,6 +1953,16 @@ namespace FIA_Biosum_Manager
             {
                 get { return _dblMerchVolCfPa; }
                 set { _dblMerchVolCfPa = value; }
+            }
+            public double MerchWoodVolCfPa
+            {
+                get { return _dblMerchWoodVolCfPa; }
+                set { _dblMerchWoodVolCfPa = value; }
+            }
+            public double MerchBarkVolCfPa
+            {
+                get { return _dblMerchBarkVolCfPa; }
+                set { _dblMerchBarkVolCfPa = value; }
             }
             public double MerchWtGtPa
             {
@@ -2135,7 +2161,6 @@ namespace FIA_Biosum_Manager
             harvestMethod _objHarvestMethodLowSlope;
             harvestMethod _objHarvestMethodSteepSlope;
             int _intSaplingMerchAsPercentOfTotalVol;
-            int _intWoodlandMerchAsPercentOfTotalVol;
             int _intCullPctThreshold;
             HarvestMethodSelection _objHarvestMethodSelection;
 
@@ -2143,7 +2168,7 @@ namespace FIA_Biosum_Manager
                                          double minDbhSteepSlope,
                                          harvestMethod harvestMethodLowSlope, harvestMethod harvestMethodSteepSlope,
                                          int saplingMerchAsPercentOfTotalVol,
-                                         int woodlandMerchAsPercentOfTotalVol, int cullPctThreshold, HarvestMethodSelection harvestMethodSelection)
+                                         int cullPctThreshold, HarvestMethodSelection harvestMethodSelection)
             {
                 _dblMinSmallLogDbh = minSmallLogDbh;
                 _dblMinLargeLogDbh = minLargeLogDbh;
@@ -2153,7 +2178,6 @@ namespace FIA_Biosum_Manager
                 _objHarvestMethodLowSlope = harvestMethodLowSlope;
                 _objHarvestMethodSteepSlope = harvestMethodSteepSlope;
                 _intSaplingMerchAsPercentOfTotalVol = saplingMerchAsPercentOfTotalVol;
-                _intWoodlandMerchAsPercentOfTotalVol = woodlandMerchAsPercentOfTotalVol;
                 _intCullPctThreshold = cullPctThreshold;
                 _objHarvestMethodSelection = harvestMethodSelection;
             }
@@ -2190,10 +2214,6 @@ namespace FIA_Biosum_Manager
             {
                 get { return _intSaplingMerchAsPercentOfTotalVol; }
             }
-            public int WoodlandMerchAsPercentOfTotalVol
-            {
-                get { return _intWoodlandMerchAsPercentOfTotalVol; }
-            }
             public int CullPctThreshold
             {
                 get { return _intCullPctThreshold; }
@@ -2214,11 +2234,11 @@ namespace FIA_Biosum_Manager
 
                 return string.Format("MinChipDbh: {0}, MinSmallLogDbh: {1}, MinLargeLogDbh: {2}, SteepSlopePct: {3}, MinDbhSteepSlope: {4}, " +
                     "HarvestMethodLowSlope: {5}, HarvestMethodSteepSlope: {6}, " +
-                    "SaplingMerchAsPercentOfTotalVol: {7} WoodlandMerchAsPercentOfTotalVol: {8} CullPctThreshold: {9} " +
-                    "HarvestMethodSelection: {10} ]",
+                    "SaplingMerchAsPercentOfTotalVol: {7} CullPctThreshold: {8} " +
+                    "HarvestMethodSelection: {9} ]",
                     _dblMinChipDbh, _dblMinSmallLogDbh, _dblMinLargeLogDbh, _intSteepSlopePct, _dblMinDbhSteepSlope,
                     strScenarioHarvestMethodLowSlope, strScenarioHarvestMethodSteepSlope,
-                    _intSaplingMerchAsPercentOfTotalVol, _intWoodlandMerchAsPercentOfTotalVol, _intCullPctThreshold,
+                    _intSaplingMerchAsPercentOfTotalVol,  _intCullPctThreshold,
                     _objHarvestMethodSelection.Value);
             }
         }
@@ -2865,17 +2885,22 @@ namespace FIA_Biosum_Manager
         {
             string _strSpcd = "";
             int _intSpeciesGroup;
-            double _dblOdWgt;
             double _dblDryToGreen;
             bool _blnIsWoodlandSpecies;
+            int _intWdldMerchWoodPct;
+            int _intWdldMerchBarkPct;
+            int _intWdldBranchesPct;
 
-            public treeSpecies(string spCd, int speciesGroup, double odWgt, double dryToGreen, bool isWoodlandSpecies)
+            public treeSpecies(string spCd, int speciesGroup, double dryToGreen, bool isWoodlandSpecies,
+                int wdldMerchWoodPct, int wdldMerchBarkPct, int wdldBranchesPct)
             {
                 _strSpcd = spCd;
                 _intSpeciesGroup = speciesGroup;
-                _dblOdWgt = odWgt;
                 _dblDryToGreen = dryToGreen;
                 _blnIsWoodlandSpecies = isWoodlandSpecies;
+                _intWdldMerchWoodPct = wdldMerchWoodPct;
+                _intWdldMerchBarkPct = wdldMerchBarkPct;
+                _intWdldBranchesPct = wdldBranchesPct;
             }
 
             public string Spcd
@@ -2886,10 +2911,6 @@ namespace FIA_Biosum_Manager
             {
                 get { return _intSpeciesGroup; }
             }
-            public double OdWgt
-            {
-                get { return _dblOdWgt; }
-            }
             public double DryToGreen
             {
                 get { return _dblDryToGreen; }
@@ -2897,6 +2918,18 @@ namespace FIA_Biosum_Manager
             public bool IsWoodlandSpecies
             {
                 get { return _blnIsWoodlandSpecies; }
+            }
+            public int WdldMerchWoodPct
+            {
+                get { return _intWdldMerchWoodPct; }
+            }
+            public int WdldMerchBarkPct
+            {
+                get { return _intWdldMerchBarkPct; }
+            }
+            public int WdldBranchesPct
+            {
+                get { return _intWdldBranchesPct; }
             }
         }
 
