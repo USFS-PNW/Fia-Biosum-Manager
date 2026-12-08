@@ -7734,7 +7734,7 @@ namespace FIA_Biosum_Manager
                     frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
                 p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
 
-                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle1(m_strEconByRxWorkTableName, "wwod4", "opcost_cost_ref");
+                p_dataMgr.m_strSQL = Queries.Optimizer.AddChippingCostsCycle1(m_strEconByRxWorkTableName, "wood4", "opcost_cost_ref");
                 if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 2)
                     frmMain.g_oUtils.WriteText(m_strDebugFile, "Execute SQL: " + p_dataMgr.m_strSQL + "\r\n");
                 p_dataMgr.SqlNonQuery(workConn, p_dataMgr.m_strSQL);
