@@ -2741,13 +2741,10 @@ namespace FIA_Biosum_Manager
             double _dblChipVolCfPa;
             double _dblChipWtGtPa;
             double _dblChipWtBdtPa;
-            double _dblTotalMerchVolCfPa;
             double _dblTotalMerchWoodVolCfPa;
             double _dblTotalMerchBarkVolCfPa;
-            double _dblTotalMerchWtGtPa;
             double _dblTotalMerchWoodWtGtPa;
             double _dblTotalMerchBarkWtGtPa;
-            double _dblTotalMerchWtBdtPa;
             double _dblTotalMerchWoodWtBdtPa;
             double _dblTotalMerchBarkWtBdtPa;
             double _dblTotalMerchWoodValDpa;
@@ -2861,11 +2858,6 @@ namespace FIA_Biosum_Manager
                 get { return _dblChipWtBdtPa; }
                 set { _dblChipWtBdtPa = value; }
             }
-            public double TotalMerchVolCfPa
-            {
-                get { return _dblTotalMerchVolCfPa; }
-                set { _dblTotalMerchVolCfPa = value; }
-            }
             public double TotalMerchWoodVolCfPa
             {
                 get { return _dblTotalMerchWoodVolCfPa; }
@@ -2875,11 +2867,6 @@ namespace FIA_Biosum_Manager
             {
                 get { return _dblTotalMerchBarkVolCfPa; }
                 set { _dblTotalMerchBarkVolCfPa = value; }
-            }
-            public double TotalMerchWtGtPa
-            {
-                get { return _dblTotalMerchWtGtPa; }
-                set { _dblTotalMerchWtGtPa = value; }
             }
             public double TotalMerchWoodWtGtPa
             {
@@ -2891,11 +2878,7 @@ namespace FIA_Biosum_Manager
                 get { return _dblTotalMerchBarkWtGtPa; }
                 set { _dblTotalMerchBarkWtGtPa = value; }
             }
-            public double TotalMerchWtBdtPa
-            {
-                get { return _dblTotalMerchWtBdtPa; }
-                set { _dblTotalMerchWtBdtPa = value; }
-            }
+
             public double TotalMerchWoodWtBdtPa
             {
                 get { return _dblTotalMerchWoodWtBdtPa; }
