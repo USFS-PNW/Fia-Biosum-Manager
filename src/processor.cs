@@ -1167,8 +1167,12 @@ namespace FIA_Biosum_Manager
                     "chip_vol_cf, chip_wt_gt, chip_wt_bdt, chip_val_dpa, chip_mkt_val_pgt," +
                     "merch_wood_vol_cf, merch_bark_vol_cf, merch_wood_wt_gt, merch_bark_wt_gt," +
                     "merch_wood_wt_bdt, merch_bark_wt_bdt, merch_wood_val_dpa, " +
-                    "bc_vol_cf, bc_wt_gt, bc_wt_bdt, stand_residue_wt_gt, stand_residue_wt_bdt, wood4_vol_cf, wood4_wt_gt, wood4_wt_bdt, wood4_val_dpa," +
-                    "wood5_vol_cf, wood5_wt_gt, wood5_wt_bdt, wood5_val_dpa, wood6_vol_cf, wood6_wt_gt, wood6_wt_bdt, wood6_val_dpa," +
+                    "bc_vol_cf, bc_wt_gt, bc_wt_bdt, stand_residue_wt_gt, stand_residue_wt_bdt, " +
+                    "wood4_wood_vol_cf, wood4_bark_vol_cf, wood4_wood_wt_gt, wood4_bark_wt_gt, " +
+                    "wood4_wood_wt_bdt, wood4_bark_wt_bdt, wood4_wood_val_dpa, wood5_wood_vol_cf," +
+                    "wood5_bark_vol_cf, wood5_wood_wt_gt, wood5_bark_wt_gt, wood5_wood_wt_bdt," +
+                    "wood5_bark_wt_bdt, wood5_wood_val_dpa, wood6_wood_vol_cf, wood6_bark_vol_cf," +
+                    "wood6_wood_wt_gt, wood6_bark_wt_gt, wood6_wood_wt_bdt, wood6_bark_wt_bdt, wood6_wood_val_dpa," +
                     "biosum_harvest_method_category, DateTimeCreated, place_holder)" +
                     "VALUES ('" + nextStand.CondId + "', '" + nextStand.RxPackage + "', '" + nextStand.Rx + "', '" +
                     nextStand.RxCycle + "', " + nextStand.SpeciesGroup + ", " + nextStand.DiamGroup + ", " +
@@ -1177,10 +1181,15 @@ namespace FIA_Biosum_Manager
                     ", " + nextStand.TotalMerchWoodWtGtPa + ", " + nextStand.TotalMerchBarkWtGtPa + ", " + nextStand.TotalMerchWoodWtBdtPa + 
                     ", " + nextStand.TotalMerchBarkWtBdtPa + ", " + nextStand.TotalMerchWoodValDpa +
                     ", " + nextStand.TotalBrushCutVolCfPa + "," + nextStand.TotalBrushCutWtGtPa + ", " + nextStand.TotalBrushCutWtBdtPa + 
-                    ", " + nextStand.StandResidueWtGtPa + ", " + nextStand.StandResidueWtBdtPa + ", " + nextStand.TotalWood4VolCfPa + ", " +
-                    nextStand.TotalWood4WtGtPa + ", " + nextStand.TotalWood4WtBdtPa + ", "+ nextStand.TotalWood4ValDpa + ", " + +nextStand.TotalWood5VolCfPa + ", " + nextStand.TotalWood5WtGtPa + ", " +
-                    nextStand.TotalWood5WtBdtPa + ", " + nextStand.TotalWood5ValDpa + ", " + nextStand.TotalWood6VolCfPa + ", "  + nextStand.TotalWood6WtGtPa + ", "  + nextStand.TotalWood6WtBdtPa + ", " + 
-                    nextStand.TotalWood6ValDpa + ", " + nextStand.HarvestMethodCategory + ", '" + strDateTimeCreated + "', 'N')";
+                    ", " + nextStand.StandResidueWtGtPa + ", " + nextStand.StandResidueWtBdtPa + ", " + nextStand.TotalWood4WoodVolCfPa + ", " +
+                    nextStand.TotalWood4BarkVolCfPa + ", " + nextStand.TotalWood4WoodWtGtPa + ", " + nextStand.TotalWood4BarkWtGtPa + ", " + 
+                    nextStand.TotalWood4WoodWtBdtPa + ", " + nextStand.TotalWood4BarkWtBdtPa + ", " +
+                    nextStand.TotalWood4WoodValDpa + ", " + nextStand.TotalWood5WoodVolCfPa + ", " + nextStand.TotalWood5BarkVolCfPa + ", " + 
+                    nextStand.TotalWood5WoodWtGtPa + ", " + nextStand.TotalWood5BarkWtGtPa + ", " + nextStand.TotalWood5WoodWtBdtPa + ", " +
+                    nextStand.TotalWood5BarkWtBdtPa + ", " + nextStand.TotalWood5WoodValDpa + ", " + nextStand.TotalWood6WoodVolCfPa + ", "  +
+                    nextStand.TotalWood6BarkVolCfPa + ", " + nextStand.TotalWood6WoodWtGtPa + ", " + nextStand.TotalWood6BarkWtGtPa + ", " + 
+                    nextStand.TotalWood6WoodWtBdtPa + ", " + nextStand.TotalWood6BarkWtBdtPa + ", " + nextStand.TotalWood6WoodValDpa + ", " + 
+                    nextStand.HarvestMethodCategory + ", '" + strDateTimeCreated + "', 'N')";
                     lstSql.Add(strSQL);
                 }
 
@@ -1232,24 +1241,33 @@ namespace FIA_Biosum_Manager
             nextInput.TotalMerchBarkWtBdtPa = nextInput.TotalMerchBarkWtBdtPa + (nextTree.MerchBarkWtBdtPa * merchPct);
             nextInput.TotalMerchWoodValDpa = nextInput.TotalMerchWoodValDpa +
                 (nextTree.MerchWoodVolCfPa * merchPct * merchValue * merchWoodRevEscalator);
-            nextInput.TotalWood4VolCfPa = nextInput.TotalWood4VolCfPa + (nextTree.MerchVolCfPa * wood4Pct);
-            nextInput.TotalWood4WtGtPa = nextInput.TotalWood4WtGtPa + (nextTree.MerchWtGtPa * wood4Pct);
-            nextInput.TotalWood4WtBdtPa = nextInput.TotalWood4WtBdtPa + (nextTree.MerchWtBdtPa * wood4Pct);
-            nextInput.TotalWood4ValDpa = nextInput.TotalWood4ValDpa +
-                (nextTree.MerchVolCfPa * wood4Pct * wood4Value * merchWoodRevEscalator);
-            nextInput.TotalWood5VolCfPa = nextInput.TotalWood5VolCfPa + (nextTree.MerchVolCfPa * wood5Pct);
-            nextInput.TotalWood5WtGtPa = nextInput.TotalWood5WtGtPa + (nextTree.MerchWtGtPa * wood5Pct);
-            nextInput.TotalWood5WtBdtPa = nextInput.TotalWood5WtBdtPa + (nextTree.MerchWtBdtPa * wood5Pct);
-            nextInput.TotalWood5ValDpa = nextInput.TotalWood5ValDpa +
-                (nextTree.MerchVolCfPa * wood5Pct * wood5Value * merchWoodRevEscalator);
-            nextInput.TotalWood6VolCfPa = nextInput.TotalWood6VolCfPa + (nextTree.MerchVolCfPa * wood6Pct);
-            nextInput.TotalWood6WtGtPa = nextInput.TotalWood6WtGtPa + (nextTree.MerchWtGtPa * wood6Pct);
-            nextInput.TotalWood6WtBdtPa = nextInput.TotalWood6WtBdtPa + (nextTree.MerchWtBdtPa * wood6Pct);
-            nextInput.TotalWood6ValDpa = nextInput.TotalWood6ValDpa +
-                (nextTree.MerchVolCfPa * wood6Pct * wood6Value * merchWoodRevEscalator);
-            nextInput.ChipVolCfPa = nextInput.ChipVolCfPa + (nextTree.MerchVolCfPa * chipPct);
-            nextInput.ChipWtGtPa = nextInput.ChipWtGtPa + (nextTree.MerchWtGtPa * chipPct);
-            nextInput.ChipWtBdtPa= nextInput.ChipWtBdtPa + (nextTree.MerchWtBdtPa * chipPct);
+            nextInput.TotalWood4WoodVolCfPa = nextInput.TotalWood4WoodVolCfPa + (nextTree.MerchWoodVolCfPa * wood4Pct);
+            nextInput.TotalWood4BarkVolCfPa = nextInput.TotalWood4BarkVolCfPa + (nextTree.MerchBarkVolCfPa * wood4Pct);
+            nextInput.TotalWood4WoodWtGtPa = nextInput.TotalWood4WoodWtGtPa + (nextTree.MerchWoodWtGtPa * wood4Pct);
+            nextInput.TotalWood4BarkWtGtPa = nextInput.TotalWood4BarkWtGtPa + (nextTree.MerchBarkWtGtPa * wood4Pct);
+            nextInput.TotalWood4WoodWtBdtPa = nextInput.TotalWood4WoodWtBdtPa + (nextTree.MerchWoodWtBdtPa * wood4Pct);
+            nextInput.TotalWood4BarkWtBdtPa = nextInput.TotalWood4BarkWtBdtPa + (nextTree.MerchBarkWtBdtPa * wood4Pct);
+            nextInput.TotalWood4WoodValDpa = nextInput.TotalWood4WoodValDpa +
+                (nextTree.MerchWoodVolCfPa * wood4Pct * wood4Value * merchWoodRevEscalator);
+            nextInput.TotalWood5WoodVolCfPa = nextInput.TotalWood5WoodVolCfPa + (nextTree.MerchWoodVolCfPa * wood5Pct);
+            nextInput.TotalWood5BarkVolCfPa = nextInput.TotalWood5BarkVolCfPa + (nextTree.MerchBarkVolCfPa * wood5Pct);
+            nextInput.TotalWood5WoodWtGtPa = nextInput.TotalWood5WoodWtGtPa + (nextTree.MerchWoodWtGtPa * wood5Pct);
+            nextInput.TotalWood5BarkWtGtPa = nextInput.TotalWood5BarkWtGtPa + (nextTree.MerchBarkWtGtPa * wood5Pct);
+            nextInput.TotalWood5WoodWtBdtPa = nextInput.TotalWood5WoodWtBdtPa + (nextTree.MerchWoodWtBdtPa * wood5Pct);
+            nextInput.TotalWood5BarkWtBdtPa = nextInput.TotalWood5BarkWtBdtPa + (nextTree.MerchBarkWtBdtPa * wood5Pct);
+            nextInput.TotalWood5WoodValDpa = nextInput.TotalWood5WoodValDpa +
+                (nextTree.MerchWoodVolCfPa * wood5Pct * wood5Value * merchWoodRevEscalator);
+            nextInput.TotalWood6WoodVolCfPa = nextInput.TotalWood6WoodVolCfPa + (nextTree.MerchWoodVolCfPa * wood6Pct);
+            nextInput.TotalWood6BarkVolCfPa = nextInput.TotalWood6BarkVolCfPa + (nextTree.MerchBarkVolCfPa * wood6Pct);
+            nextInput.TotalWood6WoodWtGtPa = nextInput.TotalWood6WoodWtGtPa + (nextTree.MerchWoodWtGtPa * wood6Pct);
+            nextInput.TotalWood6BarkWtGtPa = nextInput.TotalWood6BarkWtGtPa + (nextTree.MerchBarkWtGtPa * wood6Pct);
+            nextInput.TotalWood6WoodWtBdtPa = nextInput.TotalWood6WoodWtBdtPa + (nextTree.MerchWoodWtBdtPa * wood6Pct);
+            nextInput.TotalWood6BarkWtBdtPa = nextInput.TotalWood6BarkWtBdtPa + (nextTree.MerchBarkWtBdtPa * wood6Pct);
+            nextInput.TotalWood6WoodValDpa = nextInput.TotalWood6WoodValDpa +
+                (nextTree.MerchWoodVolCfPa * wood6Pct * wood6Value * merchWoodRevEscalator);
+            nextInput.ChipVolCfPa = nextInput.ChipVolCfPa + ((nextTree.MerchWoodVolCfPa + nextTree.MerchBarkVolCfPa) * chipPct);
+            nextInput.ChipWtGtPa = nextInput.ChipWtGtPa + ((nextTree.MerchWoodWtGtPa + nextTree.MerchBarkWtGtPa) * chipPct);
+            nextInput.ChipWtBdtPa= nextInput.ChipWtBdtPa + ((nextTree.MerchWoodWtBdtPa + nextTree.MerchBarkWtBdtPa) * chipPct);
         }
         private void CalculateChipFeedstockValues(ref opcostInput nextInput, tree nextTree)
         {
@@ -2733,18 +2751,27 @@ namespace FIA_Biosum_Manager
             double _dblTotalMerchWoodWtBdtPa;
             double _dblTotalMerchBarkWtBdtPa;
             double _dblTotalMerchWoodValDpa;
-            double _dblTotalWood4VolCfPa;
-            double _dblTotalWood4WtGtPa;
-            double _dblTotalWood4WtBdtPa;
-            double _dblTotalWood4ValDpa;
-            double _dblTotalWood5VolCfPa;
-            double _dblTotalWood5WtGtPa;
-            double _dblTotalWood5WtBdtPa;
-            double _dblTotalWood5ValDpa;
-            double _dblTotalWood6VolCfPa;
-            double _dblTotalWood6WtGtPa;
-            double _dblTotalWood6WtBdtPa;
-            double _dblTotalWood6ValDpa;
+            double _dblTotalWood4WoodVolCfPa;
+            double _dblTotalWood4BarkVolCfPa;
+            double _dblTotalWood4WoodWtGtPa;
+            double _dblTotalWood4BarkWtGtPa;
+            double _dblTotalWood4WoodWtBdtPa;
+            double _dblTotalWood4BarkWtBdtPa;
+            double _dblTotalWood4WoodValDpa;
+            double _dblTotalWood5WoodVolCfPa;
+            double _dblTotalWood5BarkVolCfPa;
+            double _dblTotalWood5WoodWtGtPa;
+            double _dblTotalWood5BarkWtGtPa;
+            double _dblTotalWood5WoodWtBdtPa;
+            double _dblTotalWood5BarkWtBdtPa;
+            double _dblTotalWood5WoodValDpa;
+            double _dblTotalWood6WoodVolCfPa;
+            double _dblTotalWood6BarkVolCfPa;
+            double _dblTotalWood6WoodWtGtPa;
+            double _dblTotalWood6BarkWtGtPa;
+            double _dblTotalWood6WoodWtBdtPa;
+            double _dblTotalWood6BarkWtBdtPa;
+            double _dblTotalWood6WoodValDpa;
 
             public treeVolValInput(string condId, string rxCycle, string rxPackage, string rx,
                                     int speciesGroup, int diamGroup,
@@ -2884,65 +2911,110 @@ namespace FIA_Biosum_Manager
                 get { return _dblTotalMerchWoodValDpa; }
                 set { _dblTotalMerchWoodValDpa = value; }
             }
-            public double TotalWood4VolCfPa
+            public double TotalWood4WoodVolCfPa
             {
-                get { return _dblTotalWood4VolCfPa; }
-                set { _dblTotalWood4VolCfPa = value; }
+                get { return _dblTotalWood4WoodVolCfPa; }
+                set { _dblTotalWood4WoodVolCfPa = value; }
             }
-            public double TotalWood4WtGtPa
+            public double TotalWood4BarkVolCfPa
             {
-                get { return _dblTotalWood4WtGtPa; }
-                set { _dblTotalWood4WtGtPa = value; }
+                get { return _dblTotalWood4BarkVolCfPa; }
+                set { _dblTotalWood4BarkVolCfPa = value; }
             }
-            public double TotalWood4WtBdtPa
+            public double TotalWood4WoodWtGtPa
             {
-                get { return _dblTotalWood4WtBdtPa; }
-                set { _dblTotalWood4WtBdtPa = value; }
+                get { return _dblTotalWood4WoodWtGtPa; }
+                set { _dblTotalWood4WoodWtGtPa = value; }
             }
-            public double TotalWood4ValDpa
+            public double TotalWood4BarkWtGtPa
             {
-                get { return _dblTotalWood4ValDpa; }
-                set { _dblTotalWood4ValDpa = value; }
+                get { return _dblTotalWood4BarkWtGtPa; }
+                set { _dblTotalWood4BarkWtGtPa = value; }
             }
-            public double TotalWood5VolCfPa
+            public double TotalWood4WoodWtBdtPa
             {
-                get { return _dblTotalWood5VolCfPa; }
-                set { _dblTotalWood5VolCfPa = value; }
+                get { return _dblTotalWood4WoodWtBdtPa; }
+                set { _dblTotalWood4WoodWtBdtPa = value; }
             }
-            public double TotalWood5WtGtPa
+            public double TotalWood4BarkWtBdtPa
             {
-                get { return _dblTotalWood5WtGtPa; }
-                set { _dblTotalWood5WtGtPa = value; }
+                get { return _dblTotalWood4BarkWtBdtPa; }
+                set { _dblTotalWood4BarkWtBdtPa = value; }
             }
-            public double TotalWood5WtBdtPa
+            public double TotalWood4WoodValDpa
             {
-                get { return _dblTotalWood5WtBdtPa; }
-                set { _dblTotalWood5WtBdtPa = value; }
+                get { return _dblTotalWood4WoodValDpa; }
+                set { _dblTotalWood4WoodValDpa = value; }
             }
-            public double TotalWood5ValDpa
+            public double TotalWood5WoodVolCfPa
             {
-                get { return _dblTotalWood5ValDpa; }
-                set { _dblTotalWood5ValDpa = value; }
+                get { return _dblTotalWood5WoodVolCfPa; }
+                set { _dblTotalWood5WoodVolCfPa = value; }
             }
-            public double TotalWood6VolCfPa
+            public double TotalWood5BarkVolCfPa
             {
-                get { return _dblTotalWood6VolCfPa; }
-                set { _dblTotalWood6VolCfPa = value; }
+                get { return _dblTotalWood5BarkVolCfPa; }
+                set { _dblTotalWood5BarkVolCfPa = value; }
             }
-            public double TotalWood6WtGtPa
+            public double TotalWood5WoodWtGtPa
             {
-                get { return _dblTotalWood6WtGtPa; }
-                set { _dblTotalWood6WtGtPa = value; }
+                get { return _dblTotalWood5WoodWtGtPa; }
+                set { _dblTotalWood5WoodWtGtPa = value; }
             }
-            public double TotalWood6WtBdtPa
+            public double TotalWood5BarkWtGtPa
             {
-                get { return _dblTotalWood6WtBdtPa; }
-                set { _dblTotalWood6WtBdtPa = value; }
+                get { return _dblTotalWood5BarkWtGtPa; }
+                set { _dblTotalWood5BarkWtGtPa = value; }
             }
-            public double TotalWood6ValDpa
+            public double TotalWood5WoodWtBdtPa
             {
-                get { return _dblTotalWood6ValDpa; }
-                set { _dblTotalWood6ValDpa = value; }
+                get { return _dblTotalWood5WoodWtBdtPa; }
+                set { _dblTotalWood5WoodWtBdtPa = value; }
+            }
+            public double TotalWood5BarkWtBdtPa
+            {
+                get { return _dblTotalWood5BarkWtBdtPa; }
+                set { _dblTotalWood5BarkWtBdtPa = value; }
+            }
+            public double TotalWood5WoodValDpa
+            {
+                get { return _dblTotalWood5WoodValDpa; }
+                set { _dblTotalWood5WoodValDpa = value; }
+            }
+            public double TotalWood6WoodVolCfPa
+            {
+                get { return _dblTotalWood6WoodVolCfPa; }
+                set { _dblTotalWood6WoodVolCfPa = value; }
+            }
+            public double TotalWood6BarkVolCfPa
+            {
+                get { return _dblTotalWood6BarkVolCfPa; }
+                set { _dblTotalWood6BarkVolCfPa = value; }
+            }
+            public double TotalWood6WoodWtGtPa
+            {
+                get { return _dblTotalWood6WoodWtGtPa; }
+                set { _dblTotalWood6WoodWtGtPa = value; }
+            }
+            public double TotalWood6BarkWtGtPa
+            {
+                get { return _dblTotalWood6BarkWtGtPa; }
+                set { _dblTotalWood6BarkWtGtPa = value; }
+            }
+            public double TotalWood6WoodWtBdtPa
+            {
+                get { return _dblTotalWood6WoodWtBdtPa; }
+                set { _dblTotalWood6WoodWtBdtPa = value; }
+            }
+            public double TotalWood6BarkWtBdtPa
+            {
+                get { return _dblTotalWood6BarkWtBdtPa; }
+                set { _dblTotalWood6BarkWtBdtPa = value; }
+            }
+            public double TotalWood6WoodValDpa
+            {
+                get { return _dblTotalWood6WoodValDpa; }
+                set { _dblTotalWood6WoodValDpa = value; }
             }
 
         }

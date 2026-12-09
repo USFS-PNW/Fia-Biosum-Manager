@@ -3145,18 +3145,27 @@ namespace FIA_Biosum_Manager
                     "bc_wt_bdt DOUBLE," +
                     "stand_residue_wt_gt DOUBLE," +
                     "stand_residue_wt_bdt DOUBLE," +
-                    "wood4_vol_cf DOUBLE," +
-                    "wood4_wt_gt DOUBLE," +
-                    "wood4_wt_bdt DOUBLE," +
-                    "wood4_val_dpa DOUBLE," +
-                    "wood5_vol_cf DOUBLE," +
-                    "wood5_wt_gt DOUBLE," +
-                    "wood5_wt_bdt DOUBLE," +
-                    "wood5_val_dpa DOUBLE," +
-                    "wood6_vol_cf DOUBLE," +
-                    "wood6_wt_gt DOUBLE," +
-                    "wood6_wt_bdt DOUBLE," +
-                    "wood6_val_dpa DOUBLE," +
+                    "wood4_wood_vol_cf DOUBLE," +
+                    "wood4_bark_vol_cf DOUBLE," +
+                    "wood4_wood_wt_gt DOUBLE," +
+                    "wood4_bark_wt_gt DOUBLE," +
+                    "wood4_wood_wt_bdt DOUBLE," +
+                    "wood4_bark_wt_bdt DOUBLE," +
+                    "wood4_wood_val_dpa DOUBLE," +
+                    "wood5_wood_vol_cf DOUBLE," +
+                    "wood5_bark_vol_cf DOUBLE," +
+                    "wood5_wood_wt_gt DOUBLE," +
+                    "wood5_bark_wt_gt DOUBLE," +
+                    "wood5_wood_wt_bdt DOUBLE," +
+                    "wood5_bark_wt_bdt DOUBLE," +
+                    "wood5_wood_val_dpa DOUBLE," +
+                    "wood6_wood_vol_cf DOUBLE," +
+                    "wood6_bark_vol_cf DOUBLE," +
+                    "wood6_wood_wt_gt DOUBLE," +
+                    "wood6_bark_wt_gt DOUBLE," +
+                    "wood6_wood_wt_bdt DOUBLE," +
+                    "wood6_bark_wt_bdt DOUBLE," +
+                    "wood6_wood_val_dpa DOUBLE," +
                     "place_holder CHAR(1) DEFAULT 'N'," +
                     "DateTimeCreated CHAR(22))";
                 return strSQL;
