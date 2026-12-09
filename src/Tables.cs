@@ -3133,10 +3133,13 @@ namespace FIA_Biosum_Manager
                     "chip_wt_bdt DOUBLE," +
                     "chip_val_dpa DOUBLE," +
                     "chip_mkt_val_pgt DOUBLE DEFAULT 0," +
-                    "merch_vol_cf DOUBLE," +
-                    "merch_wt_gt DOUBLE," +
-                    "merch_wt_bdt DOUBLE," +
-                    "merch_val_dpa DOUBLE," +                    
+                    "merch_wood_vol_cf DOUBLE," +
+                    "merch_bark_vol_cf DOUBLE," +
+                    "merch_wood_wt_gt DOUBLE," +
+                    "merch_bark_wt_gt DOUBLE," +
+                    "merch_wood_wt_bdt DOUBLE," +
+                    "merch_bark_wt_bdt DOUBLE," +
+                    "merch_wood_val_dpa DOUBLE," +
                     "bc_vol_cf DOUBLE," +
                     "bc_wt_gt DOUBLE," +
                     "bc_wt_bdt DOUBLE," +

@@ -1901,13 +1901,15 @@ namespace FIA_Biosum_Manager
                     //
                     m_oDataMgr.m_strSQL = "INSERT INTO " + Tables.ProcessorScenarioRun.DefaultTreeVolValSpeciesDiamGroupsTableName + " (biosum_cond_id, rxpackage," +
                                            "rx, rxcycle, species_group, diam_group, chip_vol_cf, chip_wt_gt, chip_wt_bdt," +
-                                           "chip_val_dpa, chip_mkt_val_pgt, merch_vol_cf, merch_wt_gt, merch_wt_bdt, merch_val_dpa, " +
+                                           "chip_val_dpa, chip_mkt_val_pgt, merch_wood_vol_cf, merch_bark_vol_cf, " +
+                                           "merch_wood_wt_gt, merch_bark_wt_gt, merch_wood_wt_bdt, merch_bark_wt_bdt, merch_wood_val_dpa, " +
                                            "bc_vol_cf, bc_wt_gt, bc_wt_bdt, stand_residue_wt_gt, stand_residue_wt_bdt, wood4_vol_cf, wood4_wt_gt, wood4_wt_bdt, wood4_val_dpa," +
                                            "wood5_vol_cf, wood5_wt_gt, wood5_wt_bdt, wood5_val_dpa, wood6_vol_cf, wood6_wt_gt, wood6_wt_bdt, wood6_val_dpa, " +
                                            "biosum_harvest_method_category, place_holder, DateTimeCreated) " +
                                            "SELECT biosum_cond_id, rxpackage, " +
                                            "rx, rxcycle, species_group, diam_group, chip_vol_cf, chip_wt_gt, chip_wt_bdt," +
-                                           "chip_val_dpa, chip_mkt_val_pgt, merch_vol_cf, merch_wt_gt, merch_wt_bdt, merch_val_dpa, " +
+                                           "chip_val_dpa, chip_mkt_val_pgt, merch_wood_vol_cf, merch_bark_vol_cf, " +
+                                           "merch_wood_wt_gt, merch_bark_wt_gt, merch_wood_wt_bdt, merch_bark_wt_bdt, merch_wood_val_dpa, " +
                                            "bc_vol_cf, bc_wt_gt, bc_wt_bdt, stand_residue_wt_gt, stand_residue_wt_bdt, wood4_vol_cf, wood4_wt_gt, wood4_wt_bdt, wood4_val_dpa, " +
                                            "wood5_vol_cf, wood5_wt_gt, wood5_wt_bdt, wood5_val_dpa, wood6_vol_cf, wood6_wt_gt, wood6_wt_bdt, wood6_val_dpa, " + 
                                            "biosum_harvest_method_category, place_holder, DateTimeCreated " +
@@ -2062,7 +2064,8 @@ namespace FIA_Biosum_Manager
                             //Insert a placeholder row with default values
                             m_oDataMgr.m_strSQL = "INSERT INTO " + Tables.ProcessorScenarioRun.DefaultTreeVolValSpeciesDiamGroupsTableName + " " +
                                 "(biosum_cond_id, rxpackage, rx, rxcycle, species_group, diam_group, " +
-                                "merch_wt_gt, merch_wt_bdt, merch_val_dpa, merch_vol_cf," +
+                                "merch_wood_wt_gt, merch_bark_wt_gt, merch_wood_wt_bdt, merch_bark_wt_bdt," +
+                                "merch_wood_val_dpa, merch_wood_vol_cf, merch_bark_vol_cf," +
                                 "chip_wt_gt, chip_wt_bdt, chip_val_dpa, chip_vol_cf, bc_vol_cf, bc_wt_gt, " +
                                 "bc_wt_bdt, stand_residue_wt_gt, stand_residue_wt_bdt, wood4_vol_cf, wood4_wt_gt, wood4_wt_bdt, wood4_val_dpa," +
                                 "wood5_vol_cf, wood5_wt_gt, wood5_wt_bdt, wood5_val_dpa,wood6_vol_cf, wood6_wt_gt, wood6_wt_bdt, wood6_val_dpa,"
@@ -2070,6 +2073,7 @@ namespace FIA_Biosum_Manager
                                 "VALUES ('" + cond_id + "', '" + rxpackage + "', '" + rx + "', '" + strRxCycle + "', " +
                                 intGroupPlaceholder + ", " + intGroupPlaceholder + ", " +
                                 intValuePlaceholder + ", " + intValuePlaceholder + ", " + intValuePlaceholder + ", " + intValuePlaceholder + ", " +
+                                intValuePlaceholder + ", " + intValuePlaceholder + ", " + intValuePlaceholder + ", " + 
                                 intValuePlaceholder + ", " + intValuePlaceholder + ", " + intValuePlaceholder + ", " + intValuePlaceholder + ", " +
                                 intValuePlaceholder + ", " + intValuePlaceholder + ", " + intValuePlaceholder + ", " + intValuePlaceholder + ", " +
                                 intValuePlaceholder + ", " + intValuePlaceholder + ", " + intValuePlaceholder + ", " + intValuePlaceholder + ", " +
