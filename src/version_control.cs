@@ -451,6 +451,30 @@ namespace FIA_Biosum_Manager
             }
         }
 
+        public void UpdateDatasources_5_13_2(string strProjectDirectory)
+        {
+            ReferenceProjectDirectory = strProjectDirectory;
+            DataMgr oDataMgr = new DataMgr();
+            frmMain.g_sbpInfo.Text = "Version Update: Updating Optimizer variable sources ...Stand by";
+
+            string strOptimizerDefinitionsDb = this.ReferenceProjectDirectory + "\\" + Tables.OptimizerDefinitions.DefaultDbFile;
+            using (System.Data.SQLite.SQLiteConnection conn = new System.Data.SQLite.SQLiteConnection(oDataMgr.GetConnectionString(strOptimizerDefinitionsDb)))
+            {
+                conn.Open();
+
+                // Get rid of _utilized suffix for chip variable sources
+                oDataMgr.m_strSQL = "UPDATE " + Tables.OptimizerDefinitions.DefaultCalculatedOptimizerVariablesTableName +
+                    " SET VARIABLE_SOURCE = 'ECON_BY_RX_UTILIZED_SUM.chip_vol_cf' " +
+                    "WHERE TRIM(VARIABLE_SOURCE) = 'ECON_BY_RX_UTILIZED_SUM.chip_vol_cf_utilized'";
+                oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+
+                oDataMgr.m_strSQL = "UPDATE " + Tables.OptimizerDefinitions.DefaultCalculatedOptimizerVariablesTableName +
+                    " SET VARIABLE_SOURCE = 'ECON_BY_RX_UTILIZED_SUM.chip_wt_bdt' " +
+                    "WHERE TRIM(VARIABLE_SOURCE) = 'ECON_BY_RX_UTILIZED_SUM.chip_wt_bdt_utilized'";
+                oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+            }
+        }
+
         // Method to compare two versions.
         // Returns 1 if v2 is smaller, -1 
         // if v1 is smaller, 0 if equal 
