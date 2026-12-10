@@ -493,28 +493,28 @@ namespace FIA_Biosum_Manager
                 return "CREATE TABLE " + p_strTableName + " (" +
                     "biosum_cond_id CHAR(25)," +
                     "rxpackage CHAR(3)," +
-                    "chip_vol_cf_utilized DOUBLE," +
+                    "chip_vol_cf DOUBLE," +
                     "merch_vol_cf DOUBLE," +
                     "wood4_vol_cf DOUBLE," +
                     "wood5_vol_cf DOUBLE," +
                     "wood6_vol_cf DOUBLE," +
-                    "chip_wt_gt_utilized DOUBLE," +
+                    "chip_wt_gt DOUBLE," +
                     "merch_wt_gt DOUBLE," +
                     "wood4_wt_gt DOUBLE," +
                     "wood5_wt_gt DOUBLE," +
                     "wood6_wt_gt DOUBLE," +
-                    "chip_wt_bdt_utilized DOUBLE," +
+                    "chip_wt_bdt DOUBLE," +
                     "merch_wt_bdt DOUBLE," +
                     "wood4_wt_bdt DOUBLE," +
                     "wood5_wt_bdt DOUBLE," +
                     "wood6_wt_bdt DOUBLE," +
-                    "chip_val_dpa_utilized DOUBLE," +
+                    "chip_val_dpa DOUBLE," +
                     "merch_val_dpa DOUBLE," +
                     "wood4_val_dpa DOUBLE," +
                     "wood5_val_dpa DOUBLE," +
                     "wood6_val_dpa DOUBLE," +
                     "harvest_onsite_cost_dpa DOUBLE," +
-                    "chip_haul_cost_dpa_utilized DOUBLE," +
+                    "chip_haul_cost_dpa DOUBLE," +
                     "merch_haul_cost_dpa DOUBLE," +
                     "wood4_haul_cost_dpa DOUBLE," +
                     "wood5_haul_cost_dpa DOUBLE," +

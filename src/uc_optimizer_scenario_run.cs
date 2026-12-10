@@ -5910,9 +5910,9 @@ namespace FIA_Biosum_Manager
                         strSql = "UPDATE " + strOptimizationTableName + " AS e " +
                             "SET pre_variable_name = '" + oItem.strVariableName + "', " +
                             "post_variable_name = '" + oItem.strVariableName + "', " +
-                            "pre_variable_value = IFNULL(p.chip_vol_cf_utilized, 0) + IFNULL(p.merch_vol_cf, 0) + " +
+                            "pre_variable_value = IFNULL(p.chip_vol_cf, 0) + IFNULL(p.merch_vol_cf, 0) + " +
                             "IFNULL(p.wood4_vol_cf, 0) + IFNULL(p.wood5_vol_cf, 0) + IFNULL(p.wood6_vol_cf, 0), " +
-                            "post_variable_value = IFNULL(p.chip_vol_cf_utilized, 0) + IFNULLL(p.merch_vol_cf, 0) + " +
+                            "post_variable_value = IFNULL(p.chip_vol_cf, 0) + IFNULLL(p.merch_vol_cf, 0) + " +
                             "IFNULL(p.wood4_vol_cf, 0) + IFNULL(p.wood5_vol_cf, 0) + IFNULL(p.wood6_vol_cf, 0), " +
                             "change_value = 0 " +
                             "FROM " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName + " AS p WHERE e.biosum_cond_id = p.biosum_cond_id AND e.rxpackage = p.rxpackage";
@@ -5934,9 +5934,9 @@ namespace FIA_Biosum_Manager
                         strSql = "UPDATE " + strOptimizationTableName + " AS e " +
                             "SET pre_variable_name = '" + oItem.strVariableName + "', " +
                             "post_variable_name = '" + oItem.strVariableName + "', " +
-                            "pre_variable_value = IFNULL(p.chip_wt_bdt_utilized, 0) + IFNULL(p.merch_wt_bdt, 0) + " +
+                            "pre_variable_value = IFNULL(p.chip_wt_bdt, 0) + IFNULL(p.merch_wt_bdt, 0) + " +
                             "IFNULL(p.wood4_wt_bdt, 0) + IFNULL(p.wood5_wt_bdt, 0) + IFNULL(p.wood6_wt_bdt, 0), " +
-                            "post_variable_value = IFNULL(p.chip_wt_bdt_utilized, 0) + IFNULL(p.merch_wt_bdt, 0) + " +
+                            "post_variable_value = IFNULL(p.chip_wt_bdt, 0) + IFNULL(p.merch_wt_bdt, 0) + " +
                             "IFNULL(p.wood4_wt_bdt, 0) + IFNULL(p.wood5_wt_bdt, 0) + IFNULL(p.wood6_wt_bdt, 0), " +
                             "change_value = 0 " +
                             "FROM " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName + " AS p WHERE e.biosum_cond_id = p.biosum_cond_id AND e.rxpackage = p.rxpackage";
@@ -5959,9 +5959,9 @@ namespace FIA_Biosum_Manager
                            "SET pre_variable_name = '" + oItem.strVariableName + "', " +
                            "post_variable_name = '" + oItem.strVariableName + "', " +
                            "pre_variable_value = HARVEST_ONSITE_COST_DPA + MERCH_HAUL_COST_DPA + WOOD4_HAUL_COST_DPA + " +
-                           "WOOD5_HAUL_COST_DPA + WOOD6_HAUL_COST_DPA + CHIP_HAUL_COST_DPA_utilized, " +
+                           "WOOD5_HAUL_COST_DPA + WOOD6_HAUL_COST_DPA + CHIP_HAUL_COST_DPA, " +
                            "post_variable_value = HARVEST_ONSITE_COST_DPA + MERCH_HAUL_COST_DPA + WOOD4_HAUL_COST_DPA + " +
-                           "WOOD5_HAUL_COST_DPA + WOOD6_HAUL_COST_DPA + CHIP_HAUL_COST_DPA_utilized, " +
+                           "WOOD5_HAUL_COST_DPA + WOOD6_HAUL_COST_DPA + CHIP_HAUL_COST_DPA, " +
                            "change_value = 0 " +
                            "FROM " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName + " AS p WHERE e.biosum_cond_id = p.biosum_cond_id AND e.rxpackage = p.rxpackage";
                     }
@@ -6157,9 +6157,9 @@ namespace FIA_Biosum_Manager
                                 p_dataMgr.m_strSQL = "UPDATE tiebreaker AS e " +
                                     "SET pre_variable1_name = '" + oItem.strFVSVariableName + "', " +
                                     "post_variable1_name = '" + oItem.strFVSVariableName + "', " +
-                                    "pre_variable1_value = IFNULL(p.chip_vol_cf_utilized, 0) + IFNULL(p.merch_vol_cf, 0) + " +
+                                    "pre_variable1_value = IFNULL(p.chip_vol_cf, 0) + IFNULL(p.merch_vol_cf, 0) + " +
                                     "IFNULL(p.wood4_vol_cf, 0) + IFNULL(p.wood5_vol_cf, 0) + IFNULL(p.wood6_vol_cf, 0), " +
-                                    "post_variable1_value = IFNULL(p.chip_vol_cf_utilized, 0) + IFNULLL(p.merch_vol_cf, 0) + " +
+                                    "post_variable1_value = IFNULL(p.chip_vol_cf, 0) + IFNULLL(p.merch_vol_cf, 0) + " +
                                     "IFNULL(p.wood4_vol_cf, 0) + IFNULL(p.wood5_vol_cf, 0) + IFNULL(p.wood6_vol_cf, 0), " +
                                     "variable1_change = 0 " +
                                     "FROM " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName + " AS p " +
@@ -6183,9 +6183,9 @@ namespace FIA_Biosum_Manager
                                 p_dataMgr.m_strSQL = "UPDATE tiebreaker AS e " +
                                     "SET pre_variable1_name = '" + oItem.strFVSVariableName + "', " +
                                     "post_variable1_name = '" + oItem.strFVSVariableName + "', " +
-                                    "pre_variable1_value = IFNULL(p.chip_wt_bdt_utilized, 0) + IFNULL(p.merch_wt_bdt, 0) + " +
+                                    "pre_variable1_value = IFNULL(p.chip_wt_bdt, 0) + IFNULL(p.merch_wt_bdt, 0) + " +
                                     "IFNULL(p.wood4_wt_bdt, 0) + IFNULL(p.wood5_wt_bdt, 0) + IFNULL(p.wood6_wt_bdt, 0), " +
-                                    "post_variable1_value = IFNULL(p.chip_wt_bdt_utilized, 0) + IFNULL(p.merch_wt_bdt, 0) + " +
+                                    "post_variable1_value = IFNULL(p.chip_wt_bdt, 0) + IFNULL(p.merch_wt_bdt, 0) + " +
                                     "IFNULL(p.wood4_wt_bdt, 0) + IFNULL(p.wood5_wt_bdt, 0) + IFNULL(p.wood6_wt_bdt, 0), " +
                                     "variable1_change = 0 " +
                                     "FROM " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName + " AS p " +
@@ -6209,9 +6209,9 @@ namespace FIA_Biosum_Manager
                                     "SET pre_variable1_name = '" + oItem.strFVSVariableName + "', " +
                                     "post_variable1_name = '" + oItem.strFVSVariableName + "', " +
                                     "pre_variable1_value = HARVEST_ONSITE_COST_DPA + MERCH_HAUL_COST_DPA + WOOD4_HAUL_COST_DPA + " +
-                                    "WOOD5_HAUL_COST_DPA + WOOD6_HAUL_COST_DPA + CHIP_HAUL_COST_DPA_utilized, " +
+                                    "WOOD5_HAUL_COST_DPA + WOOD6_HAUL_COST_DPA + CHIP_HAUL_COST_DPA, " +
                                     "post_variable1_value = HARVEST_ONSITE_COST_DPA + MERCH_HAUL_COST_DPA + WOOD4_HAUL_COST_DPA + " +
-                                    "WOOD5_HAUL_COST_DPA + WOOD6_HAUL_COST_DPA + CHIP_HAUL_COST_DPA_utilized, " +
+                                    "WOOD5_HAUL_COST_DPA + WOOD6_HAUL_COST_DPA + CHIP_HAUL_COST_DPA, " +
                                     "variable1_change = 0 " +
                                     "FROM " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName + " AS p " +
                                     "WHERE e.biosum_cond_id = p.biosum_cond_id AND e.rxpackage = p.rxpackage";
@@ -7922,19 +7922,19 @@ namespace FIA_Biosum_Manager
                     frmMain.g_oUtils.WriteText(m_strDebugFile, "\r\nInsert Records\r\n");
 
                 p_dataMgr.m_strSQL = "INSERT INTO " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName +
-                    " (biosum_cond_id, rxpackage, chip_vol_cf_utilized, merch_vol_cf, wood4_vol_cf, wood5_vol_cf, wood6_vol_cf, chip_wt_gt_utilized, merch_wt_gt, " +
-                    "wood4_wt_gt, wood5_wt_gt, wood6_wt_gt, chip_wt_bdt_utilized, merch_wt_bdt, wood4_wt_bdt, wood5_wt_bdt, wood6_wt_bdt, chip_val_dpa_utilized, " +
-                    "merch_val_dpa, wood4_val_dpa, wood5_val_dpa, wood6_val_dpa,  harvest_onsite_cost_dpa, chip_haul_cost_dpa_utilized, merch_haul_cost_dpa, " +
+                    " (biosum_cond_id, rxpackage, chip_vol_cf, merch_vol_cf, wood4_vol_cf, wood5_vol_cf, wood6_vol_cf, chip_wt_gt, merch_wt_gt, " +
+                    "wood4_wt_gt, wood5_wt_gt, wood6_wt_gt, chip_wt_bdt, merch_wt_bdt, wood4_wt_bdt, wood5_wt_bdt, wood6_wt_bdt, chip_val_dpa, " +
+                    "merch_val_dpa, wood4_val_dpa, wood5_val_dpa, wood6_val_dpa,  harvest_onsite_cost_dpa, chip_haul_cost_dpa, merch_haul_cost_dpa, " +
                     "wood4_haul_cost_dpa, wood5_haul_cost_dpa, wood6_haul_cost_dpa, chip_hcr_dpa, " +
                     "merch_hcr_dpa, wood4_hcr_dpa, wood5_hcr_dpa, wood6_hcr_dpa, total_nr_dpa, haul_costs_dpa, treated_acres,acres, owngrpcd) " +
-                    "SELECT a.biosum_cond_id, a.rxpackage, a.sum_chip_yield_cf AS chip_vol_cf_utilized, a.sum_merch_yield_cf AS merch_vol_cf, " +
+                    "SELECT a.biosum_cond_id, a.rxpackage, a.sum_chip_yield_cf AS chip_vol_cf, a.sum_merch_yield_cf AS merch_vol_cf, " +
                     "a.sum_wood4_yield_cf AS wood4_vol_cf, a.sum_wood5_yield_cf AS wood5_vol_cf, a.sum_wood6_yield_cf AS wood6_vol_cf, " +
-                    "a.sum_chip_yield_gt AS chip_wt_gt_utilized, a.sum_merch_yield_gt AS merch_wt_gt, a.sum_wood4_yield_gt AS wood4_wt_gt, " +
-                    "a.sum_wood5_yield_gt AS wood5_wt_gt, a.sum_wood6_yield_gt AS wood6_wt_gt, a.sum_chip_yield_bdt AS chip_wt_bdt_utilized, " +
+                    "a.sum_chip_yield_gt AS chip_wt_gt, a.sum_merch_yield_gt AS merch_wt_gt, a.sum_wood4_yield_gt AS wood4_wt_gt, " +
+                    "a.sum_wood5_yield_gt AS wood5_wt_gt, a.sum_wood6_yield_gt AS wood6_wt_gt, a.sum_chip_yield_bdt AS chip_wt_bdt, " +
                     "a.sum_merch_yield_bdt AS merch_wt_bdt, a.sum_wood4_yield_bdt AS wood4_wt_bdt, " +
-                    "a.sum_wood5_yield_bdt AS wood5_wt_bdt, a.sum_wood6_yield_bdt AS wood6_wt_bdt, a.sum_chip_val_dpa AS chip_val_dpa_utilized, " +
+                    "a.sum_wood5_yield_bdt AS wood5_wt_bdt, a.sum_wood6_yield_bdt AS wood6_wt_bdt, a.sum_chip_val_dpa AS chip_val_dpa, " +
                     "a.sum_merch_val_dpa AS merch_val_dpa, a.sum_wood4_val_dpa AS wood4_val_dpa, a.sum_wood5_val_dpa AS wood5_val_dpa, a.sum_wood6_val_dpa AS wood6_val_dpa, " +
-                    "a.sum_harvest_onsite_dpa AS harvest_onsite_cost_dpa, a.sum_haul_chip_dpa AS chip_haul_cost_dpa_utilized, " +
+                    "a.sum_harvest_onsite_dpa AS harvest_onsite_cost_dpa, a.sum_haul_chip_dpa AS chip_haul_cost_dpa, " +
                     "a.sum_haul_merch_dpa AS merch_haul_cost_dpa, a.sum_haul_wood4_dpa AS wood4_haul_cost_dpa, a.sum_haul_wood5_dpa AS wood5_haul_cost_dpa, a.sum_haul_wood6_dpa AS wood6_haul_cost_dpa, " +
                     "a.sum_chip_hcr_dpa AS chip_hcr_dpa, a.sum_merch_hcr_dpa AS merch_hcr_dpa, a.sum_wood4_hcr_dpa AS wood4_hcr_dpa, a.sum_wood5_hcr_dpa AS wood5_hcr_dpa, a.sum_wood6_hcr_dpa AS wood6_hcr_dpa, " +
                     "a.sum_total_nr_dpa AS total_nr_dpa, a.sum_haul_costs_dpa AS haul_costs_dpa, a.sum_treated_acres AS treated_acres, a.acres, a.owngrpcd " +
