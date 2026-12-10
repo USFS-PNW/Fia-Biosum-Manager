@@ -167,7 +167,6 @@ namespace FIA_Biosum_Manager
                     }
                 }
             }
-
             frmMain.g_oFrmMain.DeactivateStandByAnimation();
 
             if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 1)
@@ -472,6 +471,29 @@ namespace FIA_Biosum_Manager
                     " SET VARIABLE_SOURCE = 'ECON_BY_RX_UTILIZED_SUM.chip_wt_bdt' " +
                     "WHERE TRIM(VARIABLE_SOURCE) = 'ECON_BY_RX_UTILIZED_SUM.chip_wt_bdt_utilized'";
                 oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+            }
+
+            frmMain.g_sbpInfo.Text = "Version Update: Updating wood allocation labeling ...Stand by";
+            string strOptimizerRuleDefsDb = this.ReferenceProjectDirectory + "\\" + Tables.OptimizerScenarioRuleDefinitions.DefaultScenarioTableDbFile;
+            using (System.Data.SQLite.SQLiteConnection conn = new System.Data.SQLite.SQLiteConnection(oDataMgr.GetConnectionString(strOptimizerRuleDefsDb)))
+            {
+                conn.Open();
+
+                if (oDataMgr.ColumnExist(conn, Tables.OptimizerScenarioRuleDefinitions.DefaultScenarioCostsTableName, "merch_prev_econDG_YN"))
+                {
+                    string[] arrOldColumns = {"merch_prev_econDG_YN", "wood4_prev_econDG_YN", "wood5_prev_econDG_YN", "wood6_prev_econDG_YN",
+                    "chips_prev_econDG_YN", "merch_prev_nofacDG_YN", "wood4_prev_nofacDG_YN", "wood5_prev_nofacDG_YN", "wood6_prev_nofacDG_YN"};
+
+                    string[] arrNewColumns = {"merch_always_use_as_typed_YN", "wood4_always_use_as_typed_YN", "wood5_always_use_as_typed_YN", "wood6_always_use_as_typed_YN",
+                    "chips_always_use_as_typed_YN", "merch_residue_if_no_fac_YN", "wood4_residue_if_no_fac_YN", "wood5_residue_if_no_fac_YN", "wood6_residue_if_no_fac_YN"};
+
+                    for (int x = 0; x <= arrOldColumns.Length - 1; x++)
+                    {
+                        oDataMgr.m_strSQL = "ALTER TABLE " + Tables.OptimizerScenarioRuleDefinitions.DefaultScenarioCostsTableName +
+                            " RENAME COLUMN " + arrOldColumns[x] + " TO " + arrNewColumns[x];
+                        oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+                    }
+                }
             }
         }
 

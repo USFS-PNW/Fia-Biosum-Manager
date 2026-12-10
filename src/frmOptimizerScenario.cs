@@ -1970,27 +1970,27 @@ namespace FIA_Biosum_Manager
 
         public class Revenue
         {
-            public bool PreventMerchEconomicDowngrade = false;
-            public bool PreventWood4EconomicDowngrade = false;
-            public bool PreventWood5EconomicDowngrade = false;
-            public bool PreventWood6EconomicDowngrade = false;
-            public bool PreventChipsEconomicDowngrade = false;
-            public bool PreventMerchNoFacilityDowngrade = false;
-            public bool PreventWood4NoFacilityDowngrade = false;
-            public bool PreventWood5NoFacilityDowngrade = false;
-            public bool PreventWood6NoFacilityDowngrade = false;
+            public bool AlwaysUseMerchAsTyped = false;
+            public bool AlwaysUseWood4AsTyped = false;
+            public bool AlwaysUseWood5AsTyped = false;
+            public bool AlwaysUseWood6AsTyped = false;
+            public bool AlwaysUseChipsAsTyped = false;
+            public bool ResidueMerchIfNoFac = false;
+            public bool ResidueWood4IfNoFac = false;
+            public bool ResidueWood5IfNoFac = false;
+            public bool ResidueWood6IfNoFac = false;
 
             public void Copy(Revenue p_oSource, Revenue p_oDest)
             {
-                p_oDest.PreventMerchEconomicDowngrade = p_oSource.PreventMerchEconomicDowngrade;
-                p_oDest.PreventWood4EconomicDowngrade = p_oSource.PreventWood4EconomicDowngrade;
-                p_oDest.PreventWood5EconomicDowngrade = p_oSource.PreventWood5EconomicDowngrade;
-                p_oDest.PreventWood6EconomicDowngrade = p_oSource.PreventWood6EconomicDowngrade;
-                p_oDest.PreventChipsEconomicDowngrade = p_oSource.PreventChipsEconomicDowngrade;
-                p_oDest.PreventMerchNoFacilityDowngrade = p_oSource.PreventMerchNoFacilityDowngrade;
-                p_oDest.PreventWood4NoFacilityDowngrade = p_oSource.PreventWood4NoFacilityDowngrade;
-                p_oDest.PreventWood5NoFacilityDowngrade = p_oSource.PreventWood5NoFacilityDowngrade;
-                p_oDest.PreventWood6NoFacilityDowngrade = p_oSource.PreventWood6NoFacilityDowngrade;
+                p_oDest.AlwaysUseMerchAsTyped = p_oSource.AlwaysUseMerchAsTyped;
+                p_oDest.AlwaysUseWood4AsTyped = p_oSource.AlwaysUseWood4AsTyped;
+                p_oDest.AlwaysUseWood5AsTyped = p_oSource.AlwaysUseWood5AsTyped;
+                p_oDest.AlwaysUseWood6AsTyped = p_oSource.AlwaysUseWood6AsTyped;
+                p_oDest.AlwaysUseChipsAsTyped = p_oSource.AlwaysUseChipsAsTyped;
+                p_oDest.ResidueMerchIfNoFac = p_oSource.ResidueMerchIfNoFac;
+                p_oDest.ResidueWood4IfNoFac = p_oSource.ResidueWood4IfNoFac;
+                p_oDest.ResidueWood5IfNoFac = p_oSource.ResidueWood5IfNoFac;
+                p_oDest.ResidueWood6IfNoFac = p_oSource.ResidueWood6IfNoFac;
             }
         }
         
@@ -3702,41 +3702,41 @@ namespace FIA_Biosum_Manager
                             p_oOptimizerScenarioItem.m_oTranCosts.RailMerchTransferPerGreenTon =
                                Convert.ToString(p_oDataMgr.m_DataReader["rail_merch_transfer_pgt"]).Trim();
                         }
-                        if (p_oDataMgr.m_DataReader["merch_prev_econDG_YN"].ToString().ToUpper() == "Y")
+                        if (p_oDataMgr.m_DataReader["merch_always_use_as_typed_YN"].ToString().ToUpper() == "Y")
                         {
-                            p_oOptimizerScenarioItem.m_oRevenue.PreventMerchEconomicDowngrade = true;
+                            p_oOptimizerScenarioItem.m_oRevenue.AlwaysUseMerchAsTyped = true;
                         }
-                        if (p_oDataMgr.m_DataReader["wood4_prev_econDG_YN"].ToString().ToUpper() == "Y")
+                        if (p_oDataMgr.m_DataReader["wood4_always_use_as_typed_YN"].ToString().ToUpper() == "Y")
                         {
-                            p_oOptimizerScenarioItem.m_oRevenue.PreventWood4EconomicDowngrade = true;
+                            p_oOptimizerScenarioItem.m_oRevenue.AlwaysUseWood4AsTyped = true;
                         }
-                        if (p_oDataMgr.m_DataReader["wood5_prev_econDG_YN"].ToString().ToUpper() == "Y")
+                        if (p_oDataMgr.m_DataReader["wood5_always_use_as_typed_YN"].ToString().ToUpper() == "Y")
                         {
-                            p_oOptimizerScenarioItem.m_oRevenue.PreventWood5EconomicDowngrade = true;
+                            p_oOptimizerScenarioItem.m_oRevenue.AlwaysUseWood5AsTyped = true;
                         }
-                        if (p_oDataMgr.m_DataReader["wood6_prev_econDG_YN"].ToString().ToUpper() == "Y")
+                        if (p_oDataMgr.m_DataReader["wood6_always_use_as_typed_YN"].ToString().ToUpper() == "Y")
                         {
-                            p_oOptimizerScenarioItem.m_oRevenue.PreventWood6EconomicDowngrade = true;
+                            p_oOptimizerScenarioItem.m_oRevenue.AlwaysUseWood6AsTyped = true;
                         }
-                        if (p_oDataMgr.m_DataReader["chips_prev_econDG_YN"].ToString().ToUpper() == "Y")
+                        if (p_oDataMgr.m_DataReader["chips_always_use_as_typed_YN"].ToString().ToUpper() == "Y")
                         {
-                            p_oOptimizerScenarioItem.m_oRevenue.PreventChipsEconomicDowngrade = true;
+                            p_oOptimizerScenarioItem.m_oRevenue.AlwaysUseChipsAsTyped = true;
                         }
-                        if (p_oDataMgr.m_DataReader["merch_prev_nofacDG_YN"].ToString().ToUpper() == "Y")
+                        if (p_oDataMgr.m_DataReader["merch_residue_if_no_fac_YN"].ToString().ToUpper() == "Y")
                         {
-                            p_oOptimizerScenarioItem.m_oRevenue.PreventMerchNoFacilityDowngrade = true;
+                            p_oOptimizerScenarioItem.m_oRevenue.ResidueMerchIfNoFac = true;
                         }
-                        if (p_oDataMgr.m_DataReader["wood4_prev_nofacDG_YN"].ToString().ToUpper() == "Y")
+                        if (p_oDataMgr.m_DataReader["wood4_residue_if_no_fac_YN"].ToString().ToUpper() == "Y")
                         {
-                            p_oOptimizerScenarioItem.m_oRevenue.PreventWood4NoFacilityDowngrade = true;
+                            p_oOptimizerScenarioItem.m_oRevenue.ResidueWood4IfNoFac = true;
                         }
-                        if (p_oDataMgr.m_DataReader["wood5_prev_nofacDG_YN"].ToString().ToUpper() == "Y")
+                        if (p_oDataMgr.m_DataReader["wood5_residue_if_no_fac_YN"].ToString().ToUpper() == "Y")
                         {
-                            p_oOptimizerScenarioItem.m_oRevenue.PreventWood5NoFacilityDowngrade = true;
+                            p_oOptimizerScenarioItem.m_oRevenue.ResidueWood5IfNoFac = true;
                         }
-                        if (p_oDataMgr.m_DataReader["wood6_prev_nofacDG_YN"].ToString().ToUpper() == "Y")
+                        if (p_oDataMgr.m_DataReader["wood6_residue_if_no_fac_YN"].ToString().ToUpper() == "Y")
                         {
-                            p_oOptimizerScenarioItem.m_oRevenue.PreventWood6NoFacilityDowngrade = true;
+                            p_oOptimizerScenarioItem.m_oRevenue.ResidueWood6IfNoFac = true;
                         }
                     }
                 }
@@ -4160,17 +4160,17 @@ namespace FIA_Biosum_Manager
             {
                 strLine = strLine + "NA\r\n";
             }
-            strLine = strLine + "Prevent Economic Downgrade: \r\n";
-            strLine = strLine + "Merch: " + p_oScenarioItem.m_oRevenue.PreventMerchEconomicDowngrade.ToString() + "\r\n";
-            strLine = strLine + "Wood 4: " + p_oScenarioItem.m_oRevenue.PreventWood4EconomicDowngrade.ToString() + "\r\n";
-            strLine = strLine + "Wood 5: " + p_oScenarioItem.m_oRevenue.PreventWood5EconomicDowngrade.ToString() + "\r\n";
-            strLine = strLine + "Wood 6: " + p_oScenarioItem.m_oRevenue.PreventWood6EconomicDowngrade.ToString() + "\r\n";
-            strLine = strLine + "Hog Fuel: " + p_oScenarioItem.m_oRevenue.PreventChipsEconomicDowngrade.ToString() + "\r\n";
-            strLine = strLine + "Prevent Downgrade When No Facility Exists: \r\n";
-            strLine = strLine + "Merch: " + p_oScenarioItem.m_oRevenue.PreventMerchNoFacilityDowngrade.ToString() + "\r\n";
-            strLine = strLine + "Wood 4: " + p_oScenarioItem.m_oRevenue.PreventWood4NoFacilityDowngrade.ToString() + "\r\n";
-            strLine = strLine + "Wood 5: " + p_oScenarioItem.m_oRevenue.PreventWood5NoFacilityDowngrade.ToString() + "\r\n";
-            strLine = strLine + "Wood 6: " + p_oScenarioItem.m_oRevenue.PreventWood6NoFacilityDowngrade.ToString() + "\r\n";
+            strLine = strLine + "Always use as typed: \r\n";
+            strLine = strLine + "Merch: " + p_oScenarioItem.m_oRevenue.AlwaysUseMerchAsTyped.ToString() + "\r\n";
+            strLine = strLine + "Wood 4: " + p_oScenarioItem.m_oRevenue.AlwaysUseWood4AsTyped.ToString() + "\r\n";
+            strLine = strLine + "Wood 5: " + p_oScenarioItem.m_oRevenue.AlwaysUseWood5AsTyped.ToString() + "\r\n";
+            strLine = strLine + "Wood 6: " + p_oScenarioItem.m_oRevenue.AlwaysUseWood6AsTyped.ToString() + "\r\n";
+            strLine = strLine + "Hog Fuel: " + p_oScenarioItem.m_oRevenue.AlwaysUseChipsAsTyped.ToString() + "\r\n";
+            strLine = strLine + "Revert to residue if no facility: \r\n";
+            strLine = strLine + "Merch: " + p_oScenarioItem.m_oRevenue.ResidueMerchIfNoFac.ToString() + "\r\n";
+            strLine = strLine + "Wood 4: " + p_oScenarioItem.m_oRevenue.ResidueWood4IfNoFac.ToString() + "\r\n";
+            strLine = strLine + "Wood 5: " + p_oScenarioItem.m_oRevenue.ResidueWood5IfNoFac.ToString() + "\r\n";
+            strLine = strLine + "Wood 6: " + p_oScenarioItem.m_oRevenue.ResidueWood6IfNoFac.ToString() + "\r\n";
 
             strLine = strLine + "\r\n";
             strLine = strLine + "Land Ownership Groups Filter\r\n";

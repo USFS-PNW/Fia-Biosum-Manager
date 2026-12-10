@@ -31,22 +31,22 @@ namespace FIA_Biosum_Manager
         private System.Windows.Forms.TextBox txtRailChipTransfer;
         private System.Windows.Forms.GroupBox grpboxProfitability;
         private System.Windows.Forms.Label lblAllocation;
-        private System.Windows.Forms.Label lblPrevNoFacDG;
-        private System.Windows.Forms.Label lblPrevEconDG;
+        private System.Windows.Forms.Label lblResidueIfNoFac;
+        private System.Windows.Forms.Label lblAlwaysUseAsTyped;
         private System.Windows.Forms.Label lblMerch;
         private System.Windows.Forms.Label lblWood4;
         private System.Windows.Forms.Label lblWood5;
         private System.Windows.Forms.Label lblWood6;
         private System.Windows.Forms.Label lblChips;
-        private System.Windows.Forms.CheckBox chkMerchPrevEconDG;
-        private System.Windows.Forms.CheckBox chkChipsPrevEconDG;
-        private System.Windows.Forms.CheckBox chkWood4PrevEconDG;
-        private System.Windows.Forms.CheckBox chkWood5PrevEconDG;
-        private System.Windows.Forms.CheckBox chkWood6PrevEconDG;
-        private System.Windows.Forms.CheckBox chkMerchPrevNoFacDG;
-        private System.Windows.Forms.CheckBox chkWood4PrevNoFacDG;
-        private System.Windows.Forms.CheckBox chkWood5PrevNoFacDG;
-        private System.Windows.Forms.CheckBox chkWood6PrevNoFacDG;
+        private System.Windows.Forms.CheckBox chkMerchAlwaysUseAsTyped;
+        private System.Windows.Forms.CheckBox chkChipsAlwaysUseAsTyped;
+        private System.Windows.Forms.CheckBox chkWood4AlwaysUseAsTyped;
+        private System.Windows.Forms.CheckBox chkWood5AlwaysUseAsTyped;
+        private System.Windows.Forms.CheckBox chkWood6AlwaysUseAsTyped;
+        private System.Windows.Forms.CheckBox chkMerchResidueIfNoFac;
+        private System.Windows.Forms.CheckBox chkWood4ResidueIfNoFac;
+        private System.Windows.Forms.CheckBox chkWood5ResidueIfNoFac;
+        private System.Windows.Forms.CheckBox chkWood6ResidueIfNoFac;
         private env m_oEnv;
 		public System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.Panel panel1;
@@ -57,15 +57,15 @@ namespace FIA_Biosum_Manager
         private string m_strTextRailHaulCostSave = "";
         private string m_strTextRailMerchTransferSave = "";
         private string m_strTextRailChipTransferSave = "";
-        private bool m_bMerchPrevEconDG = false;
-        private bool m_bWood4PrevEconDG = false;
-        private bool m_bWood5PrevEconDG = false;
-        private bool m_bWood6PrevEconDG = false;
-        private bool m_bChipsPrevEconDG = false;
-        private bool m_bMerchPrevNoFacDG = false;
-        private bool m_bWood4PrevNoFacDG = false;
-        private bool m_bWood5PrevNoFacDG = false;
-        private bool m_bWood6PrevNoFacDG = false;
+        private bool m_bMerchAlwaysUseAsTyped = false;
+        private bool m_bWood4AlwaysUseAsTyped = false;
+        private bool m_bWood5AlwaysUseAsTyped = false;
+        private bool m_bWood6AlwaysUseAsTyped = false;
+        private bool m_bChipsAlwaysUseAsTyped = false;
+        private bool m_bMerchResidueIfNoFac = false;
+        private bool m_bWood4ResidueIfNoFac = false;
+        private bool m_bWood5ResidueIfNoFac = false;
+        private bool m_bWood6ResidueIfNoFac = false;
 
 
 		public uc_optimizer_scenario_costs()
@@ -124,22 +124,22 @@ namespace FIA_Biosum_Manager
             this.lblTitle = new System.Windows.Forms.Label();
             this.grpboxProfitability = new System.Windows.Forms.GroupBox();
             this.lblAllocation = new System.Windows.Forms.Label();
-            this.lblPrevEconDG = new System.Windows.Forms.Label();
-            this.lblPrevNoFacDG = new System.Windows.Forms.Label();
+            this.lblAlwaysUseAsTyped = new System.Windows.Forms.Label();
+            this.lblResidueIfNoFac = new System.Windows.Forms.Label();
             this.lblMerch = new System.Windows.Forms.Label();
             this.lblWood4 = new System.Windows.Forms.Label();
             this.lblWood5 = new System.Windows.Forms.Label();
             this.lblWood6 = new System.Windows.Forms.Label();
             this.lblChips = new System.Windows.Forms.Label();
-            this.chkMerchPrevEconDG = new System.Windows.Forms.CheckBox();
-            this.chkChipsPrevEconDG = new System.Windows.Forms.CheckBox();
-            this.chkWood4PrevEconDG = new System.Windows.Forms.CheckBox();
-            this.chkWood5PrevEconDG = new System.Windows.Forms.CheckBox();
-            this.chkWood6PrevEconDG = new System.Windows.Forms.CheckBox();
-            this.chkMerchPrevNoFacDG = new System.Windows.Forms.CheckBox();
-            this.chkWood4PrevNoFacDG = new System.Windows.Forms.CheckBox();
-            this.chkWood5PrevNoFacDG = new System.Windows.Forms.CheckBox();
-            this.chkWood6PrevNoFacDG = new System.Windows.Forms.CheckBox();
+            this.chkMerchAlwaysUseAsTyped = new System.Windows.Forms.CheckBox();
+            this.chkChipsAlwaysUseAsTyped = new System.Windows.Forms.CheckBox();
+            this.chkWood4AlwaysUseAsTyped = new System.Windows.Forms.CheckBox();
+            this.chkWood5AlwaysUseAsTyped = new System.Windows.Forms.CheckBox();
+            this.chkWood6AlwaysUseAsTyped = new System.Windows.Forms.CheckBox();
+            this.chkMerchResidueIfNoFac = new System.Windows.Forms.CheckBox();
+            this.chkWood4ResidueIfNoFac = new System.Windows.Forms.CheckBox();
+            this.chkWood5ResidueIfNoFac = new System.Windows.Forms.CheckBox();
+            this.chkWood6ResidueIfNoFac = new System.Windows.Forms.CheckBox();
             this.groupBox1.SuspendLayout();
             this.panel1.SuspendLayout();
             this.grpboxCost.SuspendLayout();
@@ -281,22 +281,22 @@ namespace FIA_Biosum_Manager
             //
             this.grpboxProfitability.BackColor = System.Drawing.SystemColors.Control;
             this.grpboxProfitability.Controls.Add(this.lblAllocation);
-            this.grpboxProfitability.Controls.Add(this.lblPrevEconDG);
-            this.grpboxProfitability.Controls.Add(this.lblPrevNoFacDG);
+            this.grpboxProfitability.Controls.Add(this.lblAlwaysUseAsTyped);
+            this.grpboxProfitability.Controls.Add(this.lblResidueIfNoFac);
             this.grpboxProfitability.Controls.Add(this.lblMerch);
             this.grpboxProfitability.Controls.Add(this.lblWood4);
             this.grpboxProfitability.Controls.Add(this.lblWood5);
             this.grpboxProfitability.Controls.Add(this.lblWood6);
             this.grpboxProfitability.Controls.Add(this.lblChips);
-            this.grpboxProfitability.Controls.Add(this.chkMerchPrevEconDG);
-            this.grpboxProfitability.Controls.Add(this.chkChipsPrevEconDG);
-            this.grpboxProfitability.Controls.Add(this.chkWood4PrevEconDG);
-            this.grpboxProfitability.Controls.Add(this.chkWood5PrevEconDG);
-            this.grpboxProfitability.Controls.Add(this.chkWood6PrevEconDG);
-            this.grpboxProfitability.Controls.Add(this.chkMerchPrevNoFacDG);
-            this.grpboxProfitability.Controls.Add(this.chkWood4PrevNoFacDG);
-            this.grpboxProfitability.Controls.Add(this.chkWood5PrevNoFacDG);
-            this.grpboxProfitability.Controls.Add(this.chkWood6PrevNoFacDG);
+            this.grpboxProfitability.Controls.Add(this.chkMerchAlwaysUseAsTyped);
+            this.grpboxProfitability.Controls.Add(this.chkChipsAlwaysUseAsTyped);
+            this.grpboxProfitability.Controls.Add(this.chkWood4AlwaysUseAsTyped);
+            this.grpboxProfitability.Controls.Add(this.chkWood5AlwaysUseAsTyped);
+            this.grpboxProfitability.Controls.Add(this.chkWood6AlwaysUseAsTyped);
+            this.grpboxProfitability.Controls.Add(this.chkMerchResidueIfNoFac);
+            this.grpboxProfitability.Controls.Add(this.chkWood4ResidueIfNoFac);
+            this.grpboxProfitability.Controls.Add(this.chkWood5ResidueIfNoFac);
+            this.grpboxProfitability.Controls.Add(this.chkWood6ResidueIfNoFac);
             this.grpboxProfitability.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grpboxProfitability.ForeColor = System.Drawing.Color.Black;
             this.grpboxProfitability.Location = new System.Drawing.Point(6, 64);
@@ -316,27 +316,27 @@ namespace FIA_Biosum_Manager
             this.lblAllocation.TabIndex = 27;
             this.lblAllocation.Text = "See help screen for guidance on when checking boxes may be appropriate.";
             //
-            // lblPrevEconDG
+            // lblAlwaysUseAsTyped
             //
-            this.lblPrevEconDG.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPrevEconDG.TextAlign = ContentAlignment.BottomCenter;
-            this.lblPrevEconDG.ForeColor = System.Drawing.Color.Black;
-            this.lblPrevEconDG.Location = new System.Drawing.Point(340, 10);
-            this.lblPrevEconDG.Name = "lblPrevEconDG";
-            this.lblPrevEconDG.Size = new System.Drawing.Size(130, 50);
-            this.lblPrevEconDG.TabIndex = 28;
-            this.lblPrevEconDG.Text = "Prevent economic downgrade";
+            this.lblAlwaysUseAsTyped.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAlwaysUseAsTyped.TextAlign = ContentAlignment.BottomCenter;
+            this.lblAlwaysUseAsTyped.ForeColor = System.Drawing.Color.Black;
+            this.lblAlwaysUseAsTyped.Location = new System.Drawing.Point(355, 10);
+            this.lblAlwaysUseAsTyped.Name = "lblAlwaysUseAsTyped";
+            this.lblAlwaysUseAsTyped.Size = new System.Drawing.Size(100, 50);
+            this.lblAlwaysUseAsTyped.TabIndex = 28;
+            this.lblAlwaysUseAsTyped.Text = "Always use as typed";
             //
-            // lblPrevNoFacDG
+            // lblResidueIfNoFac
             //
-            this.lblPrevNoFacDG.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPrevNoFacDG.TextAlign = ContentAlignment.BottomCenter;
-            this.lblPrevNoFacDG.ForeColor = System.Drawing.Color.Black;
-            this.lblPrevNoFacDG.Location = new System.Drawing.Point(490, 10);
-            this.lblPrevNoFacDG.Name = "lblPrevNoFacDG";
-            this.lblPrevNoFacDG.Size = new System.Drawing.Size(120, 50);
-            this.lblPrevNoFacDG.TabIndex = 29;
-            this.lblPrevNoFacDG.Text = "Prevent downgrade when no facility exists";
+            this.lblResidueIfNoFac.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblResidueIfNoFac.TextAlign = ContentAlignment.BottomCenter;
+            this.lblResidueIfNoFac.ForeColor = System.Drawing.Color.Black;
+            this.lblResidueIfNoFac.Location = new System.Drawing.Point(490, 10);
+            this.lblResidueIfNoFac.Name = "lblResidueIfNoFac";
+            this.lblResidueIfNoFac.Size = new System.Drawing.Size(120, 50);
+            this.lblResidueIfNoFac.TabIndex = 29;
+            this.lblResidueIfNoFac.Text = "Revert to residue if no facility";
             //
             // lblMerch
             //
@@ -393,77 +393,77 @@ namespace FIA_Biosum_Manager
             this.lblChips.TabIndex = 31;
             this.lblChips.Text = "Hog Fuel";
             //
-            // chkMerchPrevEconDG
+            // chkMerchAlwaysUseAsTyped
             //
-            this.chkMerchPrevEconDG.Location = new System.Drawing.Point(399, 67);
-            this.chkMerchPrevEconDG.Name = "chkMerchPrevEconDG";
-            this.chkMerchPrevEconDG.Size = new System.Drawing.Size(14, 14);
-            this.chkMerchPrevEconDG.TabIndex = 5;
-            this.chkMerchPrevEconDG.CheckedChanged += new System.EventHandler(this.chkMerchPrevEconDG_CheckedChanged);
+            this.chkMerchAlwaysUseAsTyped.Location = new System.Drawing.Point(399, 67);
+            this.chkMerchAlwaysUseAsTyped.Name = "chkMerchAlwaysUseAsTyped";
+            this.chkMerchAlwaysUseAsTyped.Size = new System.Drawing.Size(14, 14);
+            this.chkMerchAlwaysUseAsTyped.TabIndex = 5;
+            this.chkMerchAlwaysUseAsTyped.CheckedChanged += new System.EventHandler(this.chkMerchAlwaysUseAsTyped_CheckedChanged);
             //
-            // chkWood4PrevEconDG
+            // chkWood4AlwaysUseAsTyped
             //
-            this.chkWood4PrevEconDG.Location = new System.Drawing.Point(399, 87);
-            this.chkWood4PrevEconDG.Name = "chkWood4PrevEconDG";
-            this.chkWood4PrevEconDG.Size = new System.Drawing.Size(14, 14);
-            this.chkWood4PrevEconDG.TabIndex = 6;
-            this.chkWood4PrevEconDG.CheckedChanged += new System.EventHandler(this.chkWood4PrevEconDG_CheckedChanged);
+            this.chkWood4AlwaysUseAsTyped.Location = new System.Drawing.Point(399, 87);
+            this.chkWood4AlwaysUseAsTyped.Name = "chkWood4AlwaysUseAsTyped";
+            this.chkWood4AlwaysUseAsTyped.Size = new System.Drawing.Size(14, 14);
+            this.chkWood4AlwaysUseAsTyped.TabIndex = 6;
+            this.chkWood4AlwaysUseAsTyped.CheckedChanged += new System.EventHandler(this.chkWood4AlwaysUseAsTyped_CheckedChanged);
             //
-            // chkWood5PrevEconDG
+            // chkWood5AlwaysUseAsTyped
             //
-            this.chkWood5PrevEconDG.Location = new System.Drawing.Point(399, 107);
-            this.chkWood5PrevEconDG.Name = "chkWood5PrevEconDG";
-            this.chkWood5PrevEconDG.Size = new System.Drawing.Size(14, 14);
-            this.chkWood5PrevEconDG.TabIndex = 7;
-            this.chkWood5PrevEconDG.CheckedChanged += new System.EventHandler(this.chkWood5PrevEconDG_CheckedChanged);
+            this.chkWood5AlwaysUseAsTyped.Location = new System.Drawing.Point(399, 107);
+            this.chkWood5AlwaysUseAsTyped.Name = "chkWood5AlwaysUseAsTyped";
+            this.chkWood5AlwaysUseAsTyped.Size = new System.Drawing.Size(14, 14);
+            this.chkWood5AlwaysUseAsTyped.TabIndex = 7;
+            this.chkWood5AlwaysUseAsTyped.CheckedChanged += new System.EventHandler(this.chkWood5AlwaysUseAsTyped_CheckedChanged);
             //
-            // chkWood6PrevEconDG
+            // chkWood6AlwaysUseAsTyped
             //
-            this.chkWood6PrevEconDG.Location = new System.Drawing.Point(399, 127);
-            this.chkWood6PrevEconDG.Name = "chkWood6PrevEconDG";
-            this.chkWood6PrevEconDG.Size = new System.Drawing.Size(14, 14);
-            this.chkWood6PrevEconDG.TabIndex = 8;
-            this.chkWood6PrevEconDG.CheckedChanged += new System.EventHandler(this.chkWood6PrevEconDG_CheckedChanged);
+            this.chkWood6AlwaysUseAsTyped.Location = new System.Drawing.Point(399, 127);
+            this.chkWood6AlwaysUseAsTyped.Name = "chkWood6AlwaysUseAsTyped";
+            this.chkWood6AlwaysUseAsTyped.Size = new System.Drawing.Size(14, 14);
+            this.chkWood6AlwaysUseAsTyped.TabIndex = 8;
+            this.chkWood6AlwaysUseAsTyped.CheckedChanged += new System.EventHandler(this.chkWood6AlwaysUseAsTyped_CheckedChanged);
             //
-            // chkChipsPrevEconDG
+            // chkChipsAlwaysUseAsTyped
             //
-            this.chkChipsPrevEconDG.Location = new System.Drawing.Point(399, 147);
-            this.chkChipsPrevEconDG.Name = "chkChipsPrevEconDG";
-            this.chkChipsPrevEconDG.Size = new System.Drawing.Size(14, 14);
-            this.chkChipsPrevEconDG.TabIndex = 9;
-            this.chkChipsPrevEconDG.CheckedChanged += new System.EventHandler(this.chkChipsPrevEconDG_CheckedChanged);
+            this.chkChipsAlwaysUseAsTyped.Location = new System.Drawing.Point(399, 147);
+            this.chkChipsAlwaysUseAsTyped.Name = "chkChipsAlwaysUseAsTyped";
+            this.chkChipsAlwaysUseAsTyped.Size = new System.Drawing.Size(14, 14);
+            this.chkChipsAlwaysUseAsTyped.TabIndex = 9;
+            this.chkChipsAlwaysUseAsTyped.CheckedChanged += new System.EventHandler(this.chkChipsAlwaysUseAsTyped_CheckedChanged);
             //
-            // chkMerchPrevNoFacDG
+            // chkMerchResidueIfNoFac
             //
-            this.chkMerchPrevNoFacDG.Location = new System.Drawing.Point(544, 67);
-            this.chkMerchPrevNoFacDG.Name = "chkMerchPrevNoFacDG";
-            this.chkMerchPrevNoFacDG.Size = new System.Drawing.Size(14, 14);
-            this.chkMerchPrevNoFacDG.TabIndex = 10;
-            this.chkMerchPrevNoFacDG.CheckedChanged += new System.EventHandler(this.chkMerchPrevNoFacDG_CheckedChanged);
+            this.chkMerchResidueIfNoFac.Location = new System.Drawing.Point(544, 67);
+            this.chkMerchResidueIfNoFac.Name = "chkMerchResidueIfNoFac";
+            this.chkMerchResidueIfNoFac.Size = new System.Drawing.Size(14, 14);
+            this.chkMerchResidueIfNoFac.TabIndex = 10;
+            this.chkMerchResidueIfNoFac.CheckedChanged += new System.EventHandler(this.chkMerchResidueIfNoFac_CheckedChanged);
             //
-            // chkWood4PrevNoFacDG
+            // chkWood4ResidueIfNoFac
             //
-            this.chkWood4PrevNoFacDG.Location = new System.Drawing.Point(544, 87);
-            this.chkWood4PrevNoFacDG.Name = "chkWood4PrevNoFacDG";
-            this.chkWood4PrevNoFacDG.Size = new System.Drawing.Size(14, 14);
-            this.chkWood4PrevNoFacDG.TabIndex = 11;
-            this.chkWood4PrevNoFacDG.CheckedChanged += new System.EventHandler(this.chkWood4PrevNoFacDG_CheckedChanged);
+            this.chkWood4ResidueIfNoFac.Location = new System.Drawing.Point(544, 87);
+            this.chkWood4ResidueIfNoFac.Name = "chkWood4ResidueIfNoFac";
+            this.chkWood4ResidueIfNoFac.Size = new System.Drawing.Size(14, 14);
+            this.chkWood4ResidueIfNoFac.TabIndex = 11;
+            this.chkWood4ResidueIfNoFac.CheckedChanged += new System.EventHandler(this.chkWood4ResidueIfNoFac_CheckedChanged);
             //
-            // chkWood5PrevNoFacDG
+            // chkWood5ResidueIfNoFac
             //
-            this.chkWood5PrevNoFacDG.Location = new System.Drawing.Point(544, 107);
-            this.chkWood5PrevNoFacDG.Name = "chkWood5PrevNoFacDG";
-            this.chkWood5PrevNoFacDG.Size = new System.Drawing.Size(14, 14);
-            this.chkWood5PrevNoFacDG.TabIndex = 12;
-            this.chkWood5PrevNoFacDG.CheckedChanged += new System.EventHandler(this.chkWood5PrevNoFacDG_CheckedChanged);
+            this.chkWood5ResidueIfNoFac.Location = new System.Drawing.Point(544, 107);
+            this.chkWood5ResidueIfNoFac.Name = "chkWood5ResidueIfNoFac";
+            this.chkWood5ResidueIfNoFac.Size = new System.Drawing.Size(14, 14);
+            this.chkWood5ResidueIfNoFac.TabIndex = 12;
+            this.chkWood5ResidueIfNoFac.CheckedChanged += new System.EventHandler(this.chkWood5ResidueIfNoFac_CheckedChanged);
             //
-            // chkWood6PrevNoFacDG
+            // chkWood6ResidueIfNoFac
             //
-            this.chkWood6PrevNoFacDG.Location = new System.Drawing.Point(544, 127);
-            this.chkWood6PrevNoFacDG.Name = "chkWood6PrevNoFacDG";
-            this.chkWood6PrevNoFacDG.Size = new System.Drawing.Size(14, 14);
-            this.chkWood6PrevNoFacDG.TabIndex = 13;
-            this.chkWood6PrevNoFacDG.CheckedChanged += new System.EventHandler(this.chkWood6PrevNoFacDG_CheckedChanged);
+            this.chkWood6ResidueIfNoFac.Location = new System.Drawing.Point(544, 127);
+            this.chkWood6ResidueIfNoFac.Name = "chkWood6ResidueIfNoFac";
+            this.chkWood6ResidueIfNoFac.Size = new System.Drawing.Size(14, 14);
+            this.chkWood6ResidueIfNoFac.TabIndex = 13;
+            this.chkWood6ResidueIfNoFac.CheckedChanged += new System.EventHandler(this.chkWood6ResidueIfNoFac_CheckedChanged);
             // 
             // lblTitle
             // 
@@ -526,41 +526,41 @@ namespace FIA_Biosum_Manager
                 txtRailMerchTransfer.Text = ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oTranCosts.RailMerchTransferPerGreenTon;
                 txtRailMerchTransfer_Leave(null, null);
             }
-            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventMerchEconomicDowngrade)
+            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.AlwaysUseMerchAsTyped)
             {
-                chkMerchPrevEconDG.CheckState = CheckState.Checked;
+                chkMerchAlwaysUseAsTyped.CheckState = CheckState.Checked;
             }
-            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood4EconomicDowngrade)
+            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.AlwaysUseWood4AsTyped)
             {
-                chkWood4PrevEconDG.CheckState = CheckState.Checked;
+                chkWood4AlwaysUseAsTyped.CheckState = CheckState.Checked;
             }
-            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood5EconomicDowngrade)
+            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.AlwaysUseWood5AsTyped)
             {
-                chkWood5PrevEconDG.CheckState = CheckState.Checked;
+                chkWood5AlwaysUseAsTyped.CheckState = CheckState.Checked;
             }
-            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood6EconomicDowngrade)
+            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.AlwaysUseWood6AsTyped)
             {
-                chkWood6PrevEconDG.CheckState = CheckState.Checked;
+                chkWood6AlwaysUseAsTyped.CheckState = CheckState.Checked;
             }
-            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventChipsEconomicDowngrade)
+            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.AlwaysUseChipsAsTyped)
             {
-                chkChipsPrevEconDG.CheckState = CheckState.Checked;
+                chkChipsAlwaysUseAsTyped.CheckState = CheckState.Checked;
             }
-            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventMerchNoFacilityDowngrade)
+            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.ResidueMerchIfNoFac)
             {
-                chkMerchPrevNoFacDG.CheckState = CheckState.Checked;
+                chkMerchResidueIfNoFac.CheckState = CheckState.Checked;
             }
-            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood4NoFacilityDowngrade)
+            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.ResidueWood4IfNoFac)
             {
-                chkWood4PrevNoFacDG.CheckState = CheckState.Checked;
+                chkWood4ResidueIfNoFac.CheckState = CheckState.Checked;
             }
-            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood5NoFacilityDowngrade)
+            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.ResidueWood5IfNoFac)
             {
-                chkWood5PrevNoFacDG.CheckState = CheckState.Checked;
+                chkWood5ResidueIfNoFac.CheckState = CheckState.Checked;
             }
-            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood6NoFacilityDowngrade)
+            if (ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.ResidueWood6IfNoFac)
             {
-                chkWood6PrevNoFacDG.CheckState = CheckState.Checked;
+                chkWood6ResidueIfNoFac.CheckState = CheckState.Checked;
             }
 
         }
@@ -630,67 +630,67 @@ namespace FIA_Biosum_Manager
 				oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
 
                 // default value for all checkbox columns are 'N', so they only need to be updated if they are checked
-                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventMerchEconomicDowngrade = false;
-                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood4EconomicDowngrade = false;
-                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood5EconomicDowngrade = false;
-                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood6EconomicDowngrade = false;
-                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventChipsEconomicDowngrade = false;
-                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventMerchNoFacilityDowngrade = false;
-                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood4NoFacilityDowngrade = false;
-                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood5NoFacilityDowngrade = false;
-                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood6NoFacilityDowngrade = false;
-                if (chkMerchPrevEconDG.Checked)
+                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.AlwaysUseMerchAsTyped = false;
+                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.AlwaysUseWood4AsTyped = false;
+                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.AlwaysUseWood5AsTyped = false;
+                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.AlwaysUseWood6AsTyped = false;
+                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.AlwaysUseChipsAsTyped = false;
+                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.ResidueMerchIfNoFac = false;
+                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.ResidueWood4IfNoFac = false;
+                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.ResidueWood5IfNoFac = false;
+                ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.ResidueWood6IfNoFac = false;
+                if (chkMerchAlwaysUseAsTyped.Checked)
                 {
-                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventMerchEconomicDowngrade = true;
-                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET merch_prev_econDG_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
+                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.AlwaysUseMerchAsTyped = true;
+                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET merch_always_use_as_typed_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
                     oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
                 }
-                if (chkWood4PrevEconDG.Checked)
+                if (chkWood4AlwaysUseAsTyped.Checked)
                 {
-                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood4EconomicDowngrade = true;
-                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET wood4_prev_econDG_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
+                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.AlwaysUseWood4AsTyped = true;
+                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET wood4_always_use_as_typed_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
                     oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
                 }
-                if (chkWood5PrevEconDG.Checked)
+                if (chkWood5AlwaysUseAsTyped.Checked)
                 {
-                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood5EconomicDowngrade = true;
-                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET wood5_prev_econDG_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
+                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.AlwaysUseWood5AsTyped = true;
+                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET wood5_always_use_as_typed_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
                     oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
                 }
-                if (chkWood6PrevEconDG.Checked)
+                if (chkWood6AlwaysUseAsTyped.Checked)
                 {
-                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood6EconomicDowngrade = true;
-                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET wood6_prev_econDG_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
+                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.AlwaysUseWood6AsTyped = true;
+                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET wood6_always_use_as_typed_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
                     oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
                 }
-                if (chkChipsPrevEconDG.Checked)
+                if (chkChipsAlwaysUseAsTyped.Checked)
                 {
-                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventChipsEconomicDowngrade = true;
-                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET chips_prev_econDG_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
+                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.AlwaysUseChipsAsTyped = true;
+                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET chips_always_use_as_typed_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
                     oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
                 }
-                if (chkMerchPrevNoFacDG.Checked)
+                if (chkMerchResidueIfNoFac.Checked)
                 {
-                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventMerchNoFacilityDowngrade = true;
-                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET merch_prev_nofacDG_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
+                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.ResidueMerchIfNoFac = true;
+                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET merch_residue_if_no_fac_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
                     oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
                 }
-                if (chkWood4PrevNoFacDG.Checked)
+                if (chkWood4ResidueIfNoFac.Checked)
                 {
-                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood4NoFacilityDowngrade = true;
-                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET wood4_prev_nofacDG_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
+                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.ResidueWood4IfNoFac = true;
+                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET wood4_residue_if_no_fac_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
                     oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
                 }
-                if (chkWood5PrevNoFacDG.Checked)
+                if (chkWood5ResidueIfNoFac.Checked)
                 {
-                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood5NoFacilityDowngrade = true;
-                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET wood5_prev_nofacDG_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
+                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.ResidueWood5IfNoFac = true;
+                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET wood5_residue_if_no_fac_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
                     oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
                 }
-                if (chkWood6PrevNoFacDG.Checked)
+                if (chkWood6ResidueIfNoFac.Checked)
                 {
-                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.PreventWood6NoFacilityDowngrade = true;
-                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET wood6_prev_nofacDG_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
+                    ReferenceOptimizerScenarioForm.m_oOptimizerScenarioItem.m_oRevenue.ResidueWood6IfNoFac = true;
+                    oDataMgr.m_strSQL = "UPDATE scenario_costs SET wood6_residue_if_no_fac_YN = 'Y' WHERE scenario_id = '" + strScenarioId + "'";
                     oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
                 }
 			}
@@ -838,50 +838,50 @@ namespace FIA_Biosum_Manager
             set {this.txtRailChipTransfer.Text=value; this.m_strTextRailChipTransferSave=value;}
             get {return this.txtRailChipTransfer.Text.Trim();}
         }
-        public bool PreventMerchEconomicDowngrade
+        public bool AlwaysUseMerchAsTyped
         {
-            set { this.m_bMerchPrevEconDG = value; }
-            get { return this.m_bMerchPrevEconDG; }
+            set { this.m_bMerchAlwaysUseAsTyped = value; }
+            get { return this.m_bMerchAlwaysUseAsTyped; }
         }
-        public bool PreventWood4EconomicDowngrade
+        public bool AlwaysUseWood4AsTyped
         {
-            set { this.m_bWood4PrevEconDG = value; }
-            get { return this.m_bWood4PrevEconDG; }
+            set { this.m_bWood4AlwaysUseAsTyped = value; }
+            get { return this.m_bWood4AlwaysUseAsTyped; }
         }
-        public bool PreventWood5EconomicDowngrade
+        public bool AlwaysUseWood5AsTyped
         {
-            set { this.m_bWood5PrevEconDG = value; }
-            get { return this.m_bWood5PrevEconDG; }
+            set { this.m_bWood5AlwaysUseAsTyped = value; }
+            get { return this.m_bWood5AlwaysUseAsTyped; }
         }
-        public bool PreventWood6EconomicDowngrade
+        public bool AlwaysUseWood6AsTyped
         {
-            set { this.m_bWood6PrevEconDG = value; }
-            get { return this.m_bWood6PrevEconDG; }
+            set { this.m_bWood6AlwaysUseAsTyped = value; }
+            get { return this.m_bWood6AlwaysUseAsTyped; }
         }
-        public bool PreventChipsEconomicDowngrade
+        public bool AlwaysUseChipsAsTyped
         {
-            set { this.m_bChipsPrevEconDG = value; }
-            get { return this.m_bChipsPrevEconDG; }
+            set { this.m_bChipsAlwaysUseAsTyped = value; }
+            get { return this.m_bChipsAlwaysUseAsTyped; }
         }
-        public bool PreventMerchNoFacilityDowngrade
+        public bool ResidueMerchIfNoFac
         {
-            set { this.m_bMerchPrevNoFacDG = value; }
-            get { return this.m_bMerchPrevNoFacDG; }
+            set { this.m_bMerchResidueIfNoFac = value; }
+            get { return this.m_bMerchResidueIfNoFac; }
         }
-        public bool PreventWood4NoFacilityDowngrade
+        public bool ResidueWood4IfNoFac
         {
-            set { this.m_bWood4PrevNoFacDG = value; }
-            get { return this.m_bWood4PrevNoFacDG; }
+            set { this.m_bWood4ResidueIfNoFac = value; }
+            get { return this.m_bWood4ResidueIfNoFac; }
         }
-        public bool PreventWood5NoFacilityDowngrade
+        public bool ResidueWood5IfNoFac
         {
-            set { this.m_bWood5PrevNoFacDG = value; }
-            get { return this.m_bWood5PrevNoFacDG; }
+            set { this.m_bWood5ResidueIfNoFac = value; }
+            get { return this.m_bWood5ResidueIfNoFac; }
         }
-        public bool PreventWood6NoFacilityDowngrade
+        public bool ResidueWood6IfNoFac
         {
-            set { this.m_bWood6PrevNoFacDG = value; }
-            get { return this.m_bWood6PrevNoFacDG; }
+            set { this.m_bWood6ResidueIfNoFac = value; }
+            get { return this.m_bWood6ResidueIfNoFac; }
         }
 
 
@@ -925,103 +925,103 @@ namespace FIA_Biosum_Manager
             }
         }
 
-        private void chkMerchPrevEconDG_CheckedChanged(object sender, EventArgs e)
+        private void chkMerchAlwaysUseAsTyped_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkMerchPrevEconDG.Checked)
+            if (chkMerchAlwaysUseAsTyped.Checked)
             {
-                m_bMerchPrevEconDG = true;
+                m_bMerchAlwaysUseAsTyped = true;
             }
             else
             {
-                m_bMerchPrevEconDG = false;
+                m_bMerchAlwaysUseAsTyped = false;
             }
         }
-        private void chkWood4PrevEconDG_CheckedChanged(object sender, EventArgs e)
+        private void chkWood4AlwaysUseAsTyped_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkWood4PrevEconDG.Checked)
+            if (chkWood4AlwaysUseAsTyped.Checked)
             {
-                m_bWood4PrevEconDG = true;
+                m_bWood4AlwaysUseAsTyped = true;
             }
             else
             {
-                m_bWood4PrevEconDG = false;
+                m_bWood4AlwaysUseAsTyped = false;
             }
         }
-        private void chkWood5PrevEconDG_CheckedChanged(object sender, EventArgs e)
+        private void chkWood5AlwaysUseAsTyped_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkWood5PrevEconDG.Checked)
+            if (chkWood5AlwaysUseAsTyped.Checked)
             {
-                m_bWood5PrevEconDG = true;
+                m_bWood5AlwaysUseAsTyped = true;
             }
             else
             {
-                m_bWood5PrevEconDG = false;
+                m_bWood5AlwaysUseAsTyped = false;
             }
         }
-        private void chkWood6PrevEconDG_CheckedChanged(object sender, EventArgs e)
+        private void chkWood6AlwaysUseAsTyped_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkWood6PrevEconDG.Checked)
+            if (chkWood6AlwaysUseAsTyped.Checked)
             {
-                m_bWood6PrevEconDG = true;
+                m_bWood6AlwaysUseAsTyped = true;
             }
             else
             {
-                m_bWood6PrevEconDG = false;
+                m_bWood6AlwaysUseAsTyped = false;
             }
         }
-        private void chkChipsPrevEconDG_CheckedChanged(object sender, EventArgs e)
+        private void chkChipsAlwaysUseAsTyped_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkChipsPrevEconDG.Checked)
+            if (chkChipsAlwaysUseAsTyped.Checked)
             {
-                m_bChipsPrevEconDG = true;
+                m_bChipsAlwaysUseAsTyped = true;
             }
             else
             {
-                m_bChipsPrevEconDG = false;
+                m_bChipsAlwaysUseAsTyped = false;
             }
         }
-        private void chkMerchPrevNoFacDG_CheckedChanged(object sender, EventArgs e)
+        private void chkMerchResidueIfNoFac_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkMerchPrevNoFacDG.Checked)
+            if (chkMerchResidueIfNoFac.Checked)
             {
-                m_bMerchPrevNoFacDG = true;
+                m_bMerchResidueIfNoFac = true;
             }
             else
             {
-                m_bMerchPrevNoFacDG = false;
+                m_bMerchResidueIfNoFac = false;
             }
         }
-        private void chkWood4PrevNoFacDG_CheckedChanged(object sender, EventArgs e)
+        private void chkWood4ResidueIfNoFac_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkWood4PrevNoFacDG.Checked)
+            if (chkWood4ResidueIfNoFac.Checked)
             {
-                m_bWood4PrevNoFacDG = true;
+                m_bWood4ResidueIfNoFac = true;
             }
             else
             {
-                m_bWood4PrevNoFacDG = false;
+                m_bWood4ResidueIfNoFac = false;
             }
         }
-        private void chkWood5PrevNoFacDG_CheckedChanged(object sender, EventArgs e)
+        private void chkWood5ResidueIfNoFac_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkWood5PrevNoFacDG.Checked)
+            if (chkWood5ResidueIfNoFac.Checked)
             {
-                m_bWood5PrevNoFacDG = true;
+                m_bWood5ResidueIfNoFac = true;
             }
             else
             {
-                m_bWood5PrevNoFacDG = false;
+                m_bWood5ResidueIfNoFac = false;
             }
         }
-        private void chkWood6PrevNoFacDG_CheckedChanged(object sender, EventArgs e)
+        private void chkWood6ResidueIfNoFac_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkWood6PrevNoFacDG.Checked)
+            if (chkWood6ResidueIfNoFac.Checked)
             {
-                m_bWood6PrevNoFacDG = true;
+                m_bWood6ResidueIfNoFac = true;
             }
             else
             {
-                m_bWood6PrevNoFacDG = false;
+                m_bWood6ResidueIfNoFac = false;
             }
         }
 
