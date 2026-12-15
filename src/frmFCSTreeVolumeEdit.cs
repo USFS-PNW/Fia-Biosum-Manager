@@ -1061,7 +1061,6 @@ namespace FIA_Biosum_Manager
                         Tuple.Create("TREECLCD", txtTreeClCd.Text.Trim()),
                         Tuple.Create("SITREE", "NULL")
                 };
-                string strTemp = selectedRow[COL_STDORGCD];
                 strColumns = string.Join(",", tvbcBiosumVolumesInputTableValues.Select(pair => pair.Item1));
                 strValues = string.Join(",", tvbcBiosumVolumesInputTableValues.Select(pair => pair.Item2));
 
@@ -1712,12 +1711,18 @@ namespace FIA_Biosum_Manager
 
     private void btnEdit_Click(object sender, EventArgs e)
     {
-        //Collect all fields in current row to edit
+            // Validate data grid
+            if (uc_gridview1.m_dg.DataSource == null)
+            {
+                MessageBox.Show("Load the grid before editing a row!", "FIA Biosum");
+                return;
+            }
+            
+            //Collect all fields in current row to edit
         string gridValueOrNull(string value)
         {
             return !string.IsNullOrEmpty(value) ? value : "NULL";
         }
-
             selectedRow.Clear();
             selectedRow.Add(COL_ID, gridValueOrNull(uc_gridview1.m_dg[uc_gridview1.m_intCurrRow - 1, COL_ID].ToString().Trim()));
             if (m_strGridTableSource.Trim().Equals(Tables.Reference.DefaultTreeSampleTvbcTableName))
