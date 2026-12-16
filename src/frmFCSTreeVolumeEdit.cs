@@ -1076,6 +1076,7 @@ namespace FIA_Biosum_Manager
                 "Checking required files for volume and biomass calculations...Stand By");
 
             //RUN JAVA APP TO CALCULATE VOLUME/BIOMASS
+            m_intError = 0; //re-initialize error value
             if (System.IO.File.Exists(frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum\\" + Tables.VolumeAndBiomass.DefaultTvbcWorkDatabase) == false)
             {
                 m_intError = -1;
@@ -1096,14 +1097,19 @@ namespace FIA_Biosum_Manager
 
             if (m_intError == 0)
             {
-                frmMain.g_oUtils.RunProcess(frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum", "tvbc_tree_calc.bat", "BAT");
+                //tvbc_tree_calc.bat takes two arguments; #1 show window when running; #2 (optional) show msgbox when done
+                frmMain.g_oUtils.RunProcess(frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum", "tvbc_tree_calc.bat N", "BAT", false);
                 // Note: the name of the error log is also in the tvbc_tree_calc.bat file
                 if (System.IO.File.Exists(frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum\\tvbc_error_msg.txt"))
                 {
+                    // When standard out is redirected to this file, the .bat file creates a zero length file
                     m_strError = System.IO.File.ReadAllText(frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum\\tvbc_error_msg.txt");
-                    if (m_strError.IndexOf("JAVA.EXE", 0) > 0)
-                        m_strError = "Problem detected running JAVA.EXE";
-                    m_intError = -2;
+                    if (!string.IsNullOrEmpty(m_strError))
+                    {
+                        if (m_strError.IndexOf("JAVA.EXE", 0) > 0)
+                            m_strError = "Problem detected running JAVA.EXE. Check log at " + frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum\\tvbc_error_msg.txt";
+                        m_intError = -2;
+                    }
                 }
             }
 
@@ -1215,6 +1221,8 @@ namespace FIA_Biosum_Manager
             string strValues = "";
             int intRecordCount = 0;
             int intThermValue = 0;
+            // Reset error indicator to 0
+            m_intError = 0;
             
 
             System.Data.DataRow p_rowFound;
@@ -1400,14 +1408,18 @@ namespace FIA_Biosum_Manager
 
             if (m_intError == 0)
             {
-                frmMain.g_oUtils.RunProcess(frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum", "tvbc_tree_calc.bat", "BAT");
+                frmMain.g_oUtils.RunProcess(frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum", "tvbc_tree_calc.bat N", "BAT", false);
                 // Note: the name of the error log is also in the tvbc_tree_calc.bat file
                 if (System.IO.File.Exists(frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum\\tvbc_error_msg.txt"))
                 {
+                    // When standard out is redirected to this file, the .bat file creates a zero length file
                     m_strError = System.IO.File.ReadAllText(frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum\\tvbc_error_msg.txt");
-                    if (m_strError.IndexOf("JAVA.EXE", 0) > 0)
-                        m_strError = "Problem detected running JAVA.EXE";
-                    m_intError = -2;
+                    if (!string.IsNullOrEmpty(m_strError))
+                    {
+                        if (m_strError.IndexOf("JAVA.EXE", 0) > 0)
+                            m_strError = "Problem detected running JAVA.EXE. Check log at " + frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum\\tvbc_error_msg.txt";
+                        m_intError = -2;
+                    }
                 }
             }
 
@@ -1956,7 +1968,7 @@ namespace FIA_Biosum_Manager
                     m_intError = -1;
                 }
 
-                frmMain.g_oUtils.RunProcess(frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum", "tvbc_tree_calc.bat", "BAT");
+                frmMain.g_oUtils.RunProcess(frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum", "tvbc_tree_calc.bat N", "BAT", false);
                 tvbcJarExecuted = true;
             }
             else
@@ -1968,10 +1980,12 @@ namespace FIA_Biosum_Manager
             bool TvbcErrorMsgExists = System.IO.File.Exists(frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum\\tvbc_error_msg.txt");
             if (TvbcErrorMsgExists)
             {
-                    m_strError = System.IO.File.ReadAllText(frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum\\tvbc_error_msg.txt");
+                if (!string.IsNullOrEmpty(m_strError))
+                {
                     if (m_strError.IndexOf("JAVA.EXE", 0) > 0)
-                        m_strError = "Problem detected running JAVA.EXE";
+                        m_strError = "Problem detected running JAVA.EXE. Check log at " + frmMain.g_oEnv.strApplicationDataDirectory + "\\FIABiosum\\tvbc_error_msg.txt";
                     m_intError = -2;
+                }
             }
 
             str = $@"tvbc_tree_data.db & FIA_TreeVBC.jar test report
