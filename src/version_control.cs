@@ -167,6 +167,7 @@ namespace FIA_Biosum_Manager
                     }
                 }
             }
+            UpdateDatasources_5_13_2(frmMain.g_oFrmMain.frmProject.uc_project1.m_strProjectDirectory);
             frmMain.g_oFrmMain.DeactivateStandByAnimation();
 
             if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 1)
@@ -471,6 +472,64 @@ namespace FIA_Biosum_Manager
                     " SET VARIABLE_SOURCE = 'ECON_BY_RX_UTILIZED_SUM.chip_wt_bdt' " +
                     "WHERE TRIM(VARIABLE_SOURCE) = 'ECON_BY_RX_UTILIZED_SUM.chip_wt_bdt_utilized'";
                 oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+            }
+
+            System.Collections.Generic.List<string> lstOptimizerScenarios = new System.Collections.Generic.List<string>();
+            string strOptimizerScenarioDefs = this.ReferenceProjectDirectory + "\\" + Tables.OptimizerScenarioRuleDefinitions.DefaultScenarioTableDbFile;
+            using (System.Data.SQLite.SQLiteConnection conn = new System.Data.SQLite.SQLiteConnection(oDataMgr.GetConnectionString(strOptimizerScenarioDefs)))
+            {
+                conn.Open();
+
+                oDataMgr.m_strSQL = "SELECT DISTINCT scenario_id FROM " + Tables.OptimizerScenarioRuleDefinitions.DefaultScenarioTableName;
+                oDataMgr.SqlQueryReader(conn, oDataMgr.m_strSQL);
+
+                if (oDataMgr.m_DataReader.HasRows)
+                {
+                    while (oDataMgr.m_DataReader.Read())
+                    {
+                        string strScenario = oDataMgr.m_DataReader["scenario_id"].ToString().Trim();
+                        lstOptimizerScenarios.Add(strScenario);
+                    }
+                }
+                oDataMgr.m_DataReader.Close();
+            }
+
+            if (lstOptimizerScenarios.Count > 0)
+            {
+                foreach (string strScenario in lstOptimizerScenarios)
+                {
+                    string strScenarioResultsDb = this.ReferenceProjectDirectory + "\\optimizer\\" + strScenario + "\\" + Tables.OptimizerScenarioResults.DefaultScenarioResultsDbFile;
+                    if (System.IO.File.Exists(strScenarioResultsDb))
+                    {
+                        using (System.Data.SQLite.SQLiteConnection conn = new System.Data.SQLite.SQLiteConnection(oDataMgr.GetConnectionString(strScenarioResultsDb)))
+                        {
+                            conn.Open();
+
+                            if (oDataMgr.ColumnExist(conn, Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName, "chip_vol_cf_utilized"))
+                            {
+                                oDataMgr.m_strSQL = "ALTER TABLE " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName +
+                                    " RENAME COLUMN chip_vol_cf_utilized TO chip_vol_cf";
+                                oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+
+                                oDataMgr.m_strSQL = "ALTER TABLE " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName +
+                                    " RENAME COLUMN chip_wt_gt_utilized TO chip_wt_gt";
+                                oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+
+                                oDataMgr.m_strSQL = "ALTER TABLE " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName +
+                                    " RENAME COLUMN chip_wt_bdt_utilized TO chip_wt_bdt";
+                                oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+
+                                oDataMgr.m_strSQL = "ALTER TABLE " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName +
+                                    " RENAME COLUMN chip_val_dpa_utilized TO chip_val_dpa";
+                                oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+
+                                oDataMgr.m_strSQL = "ALTER TABLE " + Tables.OptimizerScenarioResults.DefaultScenarioResultsEconByRxUtilSumTableName +
+                                    " RENAME COLUMN chip_haul_cost_dpa_utilized TO chip_haul_cost_dpa";
+                                oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+                            }
+                        }
+                    }
+                }
             }
 
             frmMain.g_sbpInfo.Text = "Version Update: Updating wood allocation labeling ...Stand by";
