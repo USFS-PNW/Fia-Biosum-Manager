@@ -553,7 +553,8 @@ namespace FIA_Biosum_Manager
 			oTextStreamWriter.Close();
 			oTextFileStream.Close();
 		}
-        public void RunProcess(string p_strWorkingFolder, string p_strFile, string p_strFileType)
+        public void RunProcess(string p_strWorkingFolder, string p_strFile, string p_strFileType,
+			bool p_bShowWindow)
         {
            
 
@@ -563,10 +564,12 @@ namespace FIA_Biosum_Manager
                 proc.StartInfo.RedirectStandardOutput = false;
                 proc.StartInfo.RedirectStandardInput = false;
                 proc.StartInfo.RedirectStandardError = false;
-                proc.StartInfo.CreateNoWindow = false;
+                proc.StartInfo.CreateNoWindow = !p_bShowWindow;
                 proc.StartInfo.UseShellExecute = false;
-                proc.StartInfo.WindowStyle = System.Diagnostics.ProcessWindowStyle.Normal;
-               
+                if (p_bShowWindow)
+                {
+					proc.StartInfo.WindowStyle = System.Diagnostics.ProcessWindowStyle.Normal;
+				}
                 proc.StartInfo.WorkingDirectory = p_strWorkingFolder;
 
                 proc.StartInfo.ErrorDialog = false;

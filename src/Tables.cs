@@ -2554,7 +2554,7 @@ namespace FIA_Biosum_Manager
                     "invyr INTEGER," +
                     "unitcd INTEGER," +
                     "countycd INTEGER," +
-                    p_strTableName + " INTEGER," +
+                    "plot INTEGER," +
                     "measyear INTEGER," +
                     "elev INTEGER," +
                     "fvs_variant CHAR(2)," +

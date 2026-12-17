@@ -632,14 +632,14 @@ namespace FIA_Biosum_Manager
                             int wood6Pct = Convert.ToInt16(nextTree.DbhDollarValuesItem.Wood6Percent);
 
                             SQLite.m_strSQL = "INSERT INTO " + strTableName + " " +
-                            "(rxcycle, cn, fvs_tree_id, biosum_cond_id, biosum_plot_id, spcd, merchWtGt, nonMerchWtGt, drybio_bole, " +
+                            "(rxcycle, cn, fvs_tree_id, biosum_cond_id, biosum_plot_id, spcd, nonMerchWtGt, drybio_bole, " +
                             "drybio_bole_bark, drybio_branch, drybio_stem, drybio_stem_bark, drybio_stump, drybio_stump_bark, " +
                             "drybio_ag, volCfNet, volcfnet_bark, volCfGrs, volTsGrs, voltsgrs_bark, odWgtWood, odWgtBark, " +
                             "odWgtBranch, dryToGreen, tpa, dbh, species_group, isSapling, isWoodland," +
                             "isCull, diam_group, merch_value, merch_pct, chip_value, chip_pct, wood4_value, wood4_pct, " +
                             "wood5_value, wood5_pct,  wood6_value, wood6_pct, opcost_type, biosum_category)" +
                             "VALUES ('" + nextTree.RxCycle + "','" + strTempCn + "', '" + strTempTree + "', '" + nextTree.CondId + "', '" + nextTree.PlotId + "', " +
-                            nextTree.SpCd + ", " + nextTree.MerchWtGtPa + ", " + nextTree.NonMerchWtGtPa + ", " + nextTree.DryBioBole + ", " +
+                            nextTree.SpCd + ", "  + nextTree.NonMerchWtGtPa + ", " + nextTree.DryBioBole + ", " +
                             nextTree.DryBioBoleBark + ", " + nextTree.DryBioBranch + ", " + nextTree.DryBioStem + ", " + nextTree.DryBioStemBark + ", " +
                             nextTree.DryBioStump + ", " + nextTree.DryBioStumpBark + ", " + 
                             nextTree.DryBioAg + ", " + nextTree.VolCfNet + ", " + nextTree.VolCfNetBark + ", " + nextTree.VolCfGrs + 
@@ -737,10 +737,11 @@ namespace FIA_Biosum_Manager
                     else if (nextTree.TreeType == OpCostTreeType.CT)
                     {
                         nextInput.TpaCT = nextInput.TpaCT + nextTree.Tpa;
-                        nextInput.ChipMerchVolCfPa = nextInput.ChipMerchVolCfPa + nextTree.MerchVolCfPa;
+                        nextInput.ChipMerchWoodVolCfPa = nextInput.ChipMerchWoodVolCfPa + nextTree.MerchWoodVolCfPa;
                         nextInput.ChipWtGtPa = nextInput.ChipWtGtPa + nextTree.TotalWtGtPa;
                         nextInput.ChipWtLbsPa = nextInput.ChipWtLbsPa + (nextTree.TotalWtGtPa * 2000);
-                        nextInput.ChipMerchWtLbsPa = nextInput.ChipMerchWtLbsPa + (nextTree.MerchWtGtPa * 2000);
+                        nextInput.ChipMerchWtLbsPa = nextInput.ChipMerchWtLbsPa + (nextTree.MerchWoodWtGtPa * 2000)
+                            + (nextTree.MerchBarkWtGtPa * 2000);
                         nextInput.TotalCTQmdPa = nextInput.TotalCTQmdPa + nextTree.QmdPa;
                     }
 
@@ -748,10 +749,11 @@ namespace FIA_Biosum_Manager
                     else if (nextTree.TreeType == OpCostTreeType.SL)
                     {
                         nextInput.TpaSL = nextInput.TpaSL + nextTree.Tpa;
-                        nextInput.SmLogMerchVolCfPa = nextInput.SmLogMerchVolCfPa + nextTree.MerchVolCfPa;
+                        nextInput.SmLogMerchWoodVolCfPa = nextInput.SmLogMerchWoodVolCfPa + nextTree.MerchWoodVolCfPa;
                         nextInput.SmLogWtGtPa = nextInput.SmLogWtGtPa + nextTree.TotalWtGtPa;
                         nextInput.SmLogWtLbsPa = nextInput.SmLogWtLbsPa + (nextTree.TotalWtGtPa * 2000);
-                        nextInput.SmLogMerchWtLbsPa = nextInput.SmLogMerchWtLbsPa + (nextTree.MerchWtGtPa * 2000);
+                        nextInput.SmLogMerchWtLbsPa = nextInput.SmLogMerchWtLbsPa + (nextTree.MerchWoodWtGtPa * 2000)
+                            + (nextTree.MerchBarkWtGtPa * 2000);
                         nextInput.TotalSmLogQmdPa = nextInput.TotalSmLogQmdPa + nextTree.QmdPa;
                     }
 
@@ -759,11 +761,12 @@ namespace FIA_Biosum_Manager
                     else if (nextTree.TreeType == OpCostTreeType.LL)
                     {
                         nextInput.TpaLL = nextInput.TpaLL + nextTree.Tpa;
-                        nextInput.LgLogMerchVolCfPa = nextInput.LgLogMerchVolCfPa + nextTree.MerchVolCfPa;
+                        nextInput.LgLogMerchWoodVolCfPa = nextInput.LgLogMerchWoodVolCfPa + nextTree.MerchWoodVolCfPa;
                         nextInput.LgLogVolCfPa = nextInput.LgLogVolCfPa + nextTree.TotalVolCfPa;
                         nextInput.LgLogWtGtPa = nextInput.LgLogWtGtPa + nextTree.TotalWtGtPa;
                         nextInput.LgLogWtLbsPa = nextInput.LgLogWtLbsPa + (nextTree.TotalWtGtPa * 2000);
-                        nextInput.LgLogMerchWtLbsPa = nextInput.LgLogMerchWtLbsPa + (nextTree.MerchWtGtPa * 2000);
+                        nextInput.LgLogMerchWtLbsPa = nextInput.LgLogMerchWtLbsPa + (nextTree.MerchWoodWtGtPa * 2000)
+                            + (nextTree.MerchBarkWtGtPa * 2000);
                         nextInput.TotalLgLogQmdPa = nextInput.TotalLgLogQmdPa + nextTree.QmdPa;
                     }
 
@@ -821,7 +824,7 @@ namespace FIA_Biosum_Manager
                             double dblMeanMerchVolCT = 0;
                             if (nextStand.TpaCT > 0)
                             {
-                                dblMeanMerchVolCT = nextStand.ChipMerchVolCfPa / nextStand.TpaCT;
+                                dblMeanMerchVolCT = nextStand.ChipMerchWoodVolCfPa / nextStand.TpaCT;
                             }
 
                             // *** SMALL LOGS ***
@@ -833,7 +836,7 @@ namespace FIA_Biosum_Manager
                                     nextStand.TotalUnadjTpaSL = nextStand.TpaSL;
                                     nextStand.TpaSL = nextStand.HarvestMethod.MinTpa;
                                 }
-                                nextStand.SLMeanMerchVol = nextStand.SmLogMerchVolCfPa / nextStand.TpaSL;
+                                nextStand.SLMeanMerchVol = nextStand.SmLogMerchWoodVolCfPa / nextStand.TpaSL;
                                 if (nextStand.SLMeanMerchVol < nextStand.HarvestMethod.MinAvgTreeVolCf)
                                 {
                                     nextStand.UnadjSLMeanMerchVol = nextStand.SLMeanMerchVol;
@@ -850,7 +853,7 @@ namespace FIA_Biosum_Manager
                                     nextStand.TotalUnadjTpaLL = nextStand.TpaLL;
                                     nextStand.TpaLL = nextStand.HarvestMethod.MinTpa;
                                 }
-                                nextStand.LLMeanMerchVol = nextStand.LgLogMerchVolCfPa / nextStand.TpaLL;
+                                nextStand.LLMeanMerchVol = nextStand.LgLogMerchWoodVolCfPa / nextStand.TpaLL;
                                 if (nextStand.LLMeanMerchVol < nextStand.HarvestMethod.MinAvgTreeVolCf)
                                 {
                                     nextStand.UnadjLLMeanMerchVol = nextStand.LLMeanMerchVol;
@@ -1277,7 +1280,7 @@ namespace FIA_Biosum_Manager
                 if (nextTree.HarvestMethod.BiosumCategory == 1 || nextTree.HarvestMethod.BiosumCategory == 3)
                 {
                     // Only bole is chipped
-                    nextInput.ChipFeedWtLbsCT = nextInput.ChipFeedWtLbsCT + (nextTree.MerchWtGtPa * 2000);
+                    nextInput.ChipFeedWtLbsCT = nextInput.ChipFeedWtLbsCT + ((nextTree.MerchWoodWtGtPa + nextTree.MerchBarkWtGtPa) * 2000);
                 }
                 else if (nextTree.HarvestMethod.BiosumCategory == 2 || nextTree.HarvestMethod.BiosumCategory == 4 ||
                     nextTree.HarvestMethod.BiosumCategory == 5)
@@ -1294,11 +1297,11 @@ namespace FIA_Biosum_Manager
                     // Only bole is chipped
                     if (nextTree.IsCull)
                     {
-                        nextInput.ChipFeedWtLbsSL = nextInput.ChipFeedWtLbsSL + (nextTree.MerchWtGtPa * 2000);
+                        nextInput.ChipFeedWtLbsSL = nextInput.ChipFeedWtLbsSL + ((nextTree.MerchWoodWtGtPa + nextTree.MerchBarkWtGtPa) * 2000);
                     }
                     else
                     {
-                        nextInput.ChipFeedWtLbsSL = nextInput.ChipFeedWtLbsSL + (nextTree.MerchWtGtPa * 2000 * chipPct);
+                        nextInput.ChipFeedWtLbsSL = nextInput.ChipFeedWtLbsSL + ((nextTree.MerchWoodWtGtPa + nextTree.MerchBarkWtGtPa) * 2000 * chipPct);
                     }
                 }
                 else if (nextTree.HarvestMethod.BiosumCategory == 2 || nextTree.HarvestMethod.BiosumCategory == 4)
@@ -1310,7 +1313,7 @@ namespace FIA_Biosum_Manager
                     }
                     else
                     {
-                        nextInput.ChipFeedWtLbsSL = nextInput.ChipFeedWtLbsSL + (nextTree.MerchWtGtPa * 2000 * chipPct) + (nextTree.NonMerchWtGtPa * 2000);
+                        nextInput.ChipFeedWtLbsSL = nextInput.ChipFeedWtLbsSL + ((nextTree.MerchWoodWtGtPa + nextTree.MerchBarkWtGtPa) * 2000 * chipPct) + (nextTree.NonMerchWtGtPa * 2000);
                     }
                 }
             }
@@ -1322,11 +1325,11 @@ namespace FIA_Biosum_Manager
                     // Only bole is chipped
                     if (nextTree.IsCull)
                     {
-                        nextInput.ChipFeedWtLbsLL = nextInput.ChipFeedWtLbsLL + (nextTree.MerchWtGtPa * 2000);
+                        nextInput.ChipFeedWtLbsLL = nextInput.ChipFeedWtLbsLL + ((nextTree.MerchWoodWtGtPa + nextTree.MerchBarkWtGtPa) * 2000);
                     }
                     else
                     {
-                        nextInput.ChipFeedWtLbsLL = nextInput.ChipFeedWtLbsLL + (nextTree.MerchWtGtPa * 2000 * chipPct);
+                        nextInput.ChipFeedWtLbsLL = nextInput.ChipFeedWtLbsLL + ((nextTree.MerchWoodWtGtPa + nextTree.MerchBarkWtGtPa) * 2000 * chipPct);
                     }
                 }
                 else if (nextTree.HarvestMethod.BiosumCategory == 2 )
@@ -1338,7 +1341,7 @@ namespace FIA_Biosum_Manager
                     }
                     else
                     {
-                        nextInput.ChipFeedWtLbsLL = nextInput.ChipFeedWtLbsLL + (nextTree.MerchWtGtPa * 2000 * chipPct) + (nextTree.NonMerchWtGtPa * 2000);
+                        nextInput.ChipFeedWtLbsLL = nextInput.ChipFeedWtLbsLL + ((nextTree.MerchWoodWtGtPa + nextTree.MerchBarkWtGtPa) * 2000 * chipPct) + (nextTree.NonMerchWtGtPa * 2000);
                     }
                 }
             }
@@ -1683,7 +1686,6 @@ namespace FIA_Biosum_Manager
             }
 
             //merchWoodWtGtPa, merchBarkWtGtPa; Always calculate first because it's used in this equation
-            p_tree.MerchWtBdtPa = p_tree.MerchVolCfPa * p_tree.OdWgtWood / 2000;
             p_tree.MerchWoodWtGtPa = p_tree.MerchWoodVolCfPa * p_tree.OdWgtWood / p_tree.DryToGreen / 2000;
             p_tree.MerchBarkWtGtPa = p_tree.MerchBarkVolCfPa * p_tree.OdWgtBark / p_tree.DryToGreen / 2000;
             p_tree.MerchWoodWtBdtPa = p_tree.MerchWoodVolCfPa * p_tree.OdWgtWood / 2000;
@@ -1785,11 +1787,8 @@ namespace FIA_Biosum_Manager
             double _dblOdWgtBark;
             double _dblOdWgtBranch;
             double _dblDryToGreen;
-            double _dblMerchVolCfPa;
             double _dblMerchWoodVolCfPa;
             double _dblMerchBarkVolCfPa;
-            double _dblMerchWtGtPa;
-            double _dblMerchWtBdtPa;
             double _dblMerchWoodWtGtPa;
             double _dblMerchWoodWtBdtPa;
             double _dblMerchBarkWtGtPa;
@@ -1983,11 +1982,6 @@ namespace FIA_Biosum_Manager
                 get { return _dblDryToGreen; }
                 set { _dblDryToGreen = value; }
             }
-            public double MerchVolCfPa
-            {
-                get { return _dblMerchVolCfPa; }
-                set { _dblMerchVolCfPa = value; }
-            }
             public double MerchWoodVolCfPa
             {
                 get { return _dblMerchWoodVolCfPa; }
@@ -1998,16 +1992,7 @@ namespace FIA_Biosum_Manager
                 get { return _dblMerchBarkVolCfPa; }
                 set { _dblMerchBarkVolCfPa = value; }
             }
-            public double MerchWtGtPa
-            {
-                get { return _dblMerchWtGtPa; }
-                set { _dblMerchWtGtPa = value; }
-            }
-            public double MerchWtBdtPa
-            {
-                get { return _dblMerchWtBdtPa; }
-                set { _dblMerchWtBdtPa = value; }
-            }
+
             public double MerchWoodWtGtPa
             {
                 get { return _dblMerchWoodWtGtPa; }
@@ -2376,17 +2361,17 @@ namespace FIA_Biosum_Manager
             double _dblTotalBcTpa;
             double _dblPerAcBcVolCf;
             double _dblTpaCT;
-            double _dblChipMerchVolCfPa;
+            double _dblChipMerchWoodVolCfPa;
             double _dblChipWtGtPa;
             double _dblChipMerchWtLbsPa;
             double _dblChipWtLbsPa;
             double _dblTpaSL;
-            double _dblSmLogMerchVolCfPa;
+            double _dblSmLogMerchWoodVolCfPa;
             double _dblSmLogWtGtPa;
             double _dblSmLogMerchWtLbsPa;
             double _dblSmLogWtLbsPa;
             double _dblTpaLL;
-            double _dblLgLogMerchVolCfPa;
+            double _dblLgLogMerchWoodVolCfPa;
             double _dblLgLogVolCfPa;
             double _dblLgLogWtGtPa;
             double _dblLgLogMerchWtLbsPa;
@@ -2483,10 +2468,10 @@ namespace FIA_Biosum_Manager
                 set { _dblTpaCT = value; }
                 get { return _dblTpaCT; }
             }
-            public double ChipMerchVolCfPa
+            public double ChipMerchWoodVolCfPa
             {
-                set { _dblChipMerchVolCfPa = value; }
-                get { return _dblChipMerchVolCfPa; }
+                set { _dblChipMerchWoodVolCfPa = value; }
+                get { return _dblChipMerchWoodVolCfPa; }
             }
             public double ChipWtGtPa
             {
@@ -2508,10 +2493,10 @@ namespace FIA_Biosum_Manager
                 set { _dblTpaSL = value; }
                 get { return _dblTpaSL; }
             }
-            public double SmLogMerchVolCfPa
+            public double SmLogMerchWoodVolCfPa
             {
-                set { _dblSmLogMerchVolCfPa = value; }
-                get { return _dblSmLogMerchVolCfPa; }
+                set { _dblSmLogMerchWoodVolCfPa = value; }
+                get { return _dblSmLogMerchWoodVolCfPa; }
             }
 
             public double SmLogWtGtPa
@@ -2535,11 +2520,10 @@ namespace FIA_Biosum_Manager
                 set { _dblTpaLL = value; }
                 get { return _dblTpaLL; }
             }
-
-            public double LgLogMerchVolCfPa
+            public double LgLogMerchWoodVolCfPa
             {
-                set { _dblLgLogMerchVolCfPa = value; }
-                get { return _dblLgLogMerchVolCfPa; }
+                set { _dblLgLogMerchWoodVolCfPa = value; }
+                get { return _dblLgLogMerchWoodVolCfPa; }
             }
 
             public double LgLogVolCfPa
