@@ -187,7 +187,7 @@ namespace FIA_Biosum_Manager
         public const int PROJDIR = 0;
         public const int OLDPROJDIR = 1;
 
-        public static string g_strAppVer = "5.13.1";
+        public static string g_strAppVer = "5.13.2";
         public static string g_strBiosumDataDir = "\\FIABiosum";
         public static int g_intRefSqliteDbVer = 17;
         public static string g_strOpCostVer = "Opcost_10_2_1.R";

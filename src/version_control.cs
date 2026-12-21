@@ -143,7 +143,7 @@ namespace FIA_Biosum_Manager
                         Convert.ToInt16(m_strProjectVersionArray[APP_VERSION_MINOR1]) == 13 && 
                         Convert.ToInt16(m_strProjectVersionArray[APP_VERSION_MINOR2]) == 0))
                     {
-                        UpdateDatasources_5_13_1(frmMain.g_oFrmMain.frmProject.uc_project1.m_strProjectDirectory);
+                        UpdateDatasources_5_13_1();
                         UpdateProjectVersionFile(strProjVersionFile);
                         bPerformCheck = false;
                     }
@@ -161,13 +161,26 @@ namespace FIA_Biosum_Manager
                         {
                             return;
                         }
-                        UpdateDatasources_5_13_1(frmMain.g_oFrmMain.frmProject.uc_project1.m_strProjectDirectory);
+                        UpdateDatasources_5_13_1();
+                        UpdateProjectVersionFile(strProjVersionFile);
+                        bPerformCheck = false;
+                    }
+
+                    // Upgraded from 5.13.1 to 5.13.2 (TVBC phase 2)
+                    if ((Convert.ToInt16(m_strAppVerArray[APP_VERSION_MAJOR]) == 5 &&
+                        Convert.ToInt16(m_strAppVerArray[APP_VERSION_MINOR1]) == 13 &&
+                        Convert.ToInt16(m_strAppVerArray[APP_VERSION_MINOR2]) == 2) &&
+                        (Convert.ToInt16(m_strProjectVersionArray[APP_VERSION_MAJOR]) == 5 &&
+                        Convert.ToInt16(m_strProjectVersionArray[APP_VERSION_MINOR1]) == 13 &&
+                        Convert.ToInt16(m_strProjectVersionArray[APP_VERSION_MINOR2]) == 1))
+                    {
+                        UpdateDatasources_5_13_2();
                         UpdateProjectVersionFile(strProjVersionFile);
                         bPerformCheck = false;
                     }
                 }
             }
-            UpdateDatasources_5_13_2(frmMain.g_oFrmMain.frmProject.uc_project1.m_strProjectDirectory);
+            
             frmMain.g_oFrmMain.DeactivateStandByAnimation();
 
             if (frmMain.g_bDebug && frmMain.g_intDebugLevel > 1)
@@ -301,10 +314,8 @@ namespace FIA_Biosum_Manager
                 }
             }
         }
-        public void UpdateDatasources_5_13_1(string strProjectDirectory)
+        public void UpdateDatasources_5_13_1()
         {
-            //@ToDo: Remove below when ready to release
-            ReferenceProjectDirectory = strProjectDirectory;
             DataMgr oDataMgr = new DataMgr();
             frmMain.g_sbpInfo.Text = "Version Update: Updating Processor Rule Definitions for Carbon Metrics ...Stand by";
 
@@ -451,9 +462,8 @@ namespace FIA_Biosum_Manager
             }
         }
 
-        public void UpdateDatasources_5_13_2(string strProjectDirectory)
+        public void UpdateDatasources_5_13_2()
         {
-            ReferenceProjectDirectory = strProjectDirectory;
             DataMgr oDataMgr = new DataMgr();
             frmMain.g_sbpInfo.Text = "Version Update: Updating Optimizer variable sources ...Stand by";
 
@@ -551,6 +561,57 @@ namespace FIA_Biosum_Manager
                         oDataMgr.m_strSQL = "ALTER TABLE " + Tables.OptimizerScenarioRuleDefinitions.DefaultScenarioCostsTableName +
                             " RENAME COLUMN " + arrOldColumns[x] + " TO " + arrNewColumns[x];
                         oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+                    }
+                }
+            }
+
+            // Drop Processor scenario results tables so they can be rebuilt with new tree vol val schema
+            frmMain.g_sbpInfo.Text = "Version Update: Rebuilding Processor tables ...Stand by";
+            System.Collections.Generic.List<string> lstProcessorScenarios = new System.Collections.Generic.List<string>();
+            string strProcessorScenarioDefs = this.ReferenceProjectDirectory + "\\processor\\" + Tables.ProcessorScenarioRuleDefinitions.DefaultDbFile;
+            using (System.Data.SQLite.SQLiteConnection conn = new System.Data.SQLite.SQLiteConnection(oDataMgr.GetConnectionString(strProcessorScenarioDefs)))
+            {
+                conn.Open();
+
+                oDataMgr.m_strSQL = "SELECT DISTINCT scenario_id FROM " + Tables.Scenario.DefaultScenarioTableName;
+                oDataMgr.SqlQueryReader(conn, oDataMgr.m_strSQL);
+
+                if (oDataMgr.m_DataReader.HasRows)
+                {
+                    while (oDataMgr.m_DataReader.Read())
+                    {
+                        string strScenario = oDataMgr.m_DataReader["scenario_id"].ToString().Trim();
+                        lstProcessorScenarios.Add(strScenario);
+                    }
+                }
+                oDataMgr.m_DataReader.Close();
+            }
+            if (lstProcessorScenarios.Count > 0)
+            {
+                foreach (string strScenario in lstProcessorScenarios)
+                {
+                    string strScenarioResultsDb = this.ReferenceProjectDirectory + "\\processor\\" + strScenario + "\\" + Tables.ProcessorScenarioRun.DefaultSqliteResultsDbFile;
+                    if (System.IO.File.Exists(strScenarioResultsDb))
+                    {
+                        using (System.Data.SQLite.SQLiteConnection conn = new System.Data.SQLite.SQLiteConnection(oDataMgr.GetConnectionString(strScenarioResultsDb)))
+                        {
+                            conn.Open();
+                            if (!oDataMgr.ColumnExists(conn, Tables.ProcessorScenarioRun.DefaultTreeVolValSpeciesDiamGroupsTableName, "merch_bark_vol_cf"))
+                            {
+                                oDataMgr.m_strSQL = $@"DROP TABLE {Tables.ProcessorScenarioRun.DefaultHarvestCostsTableName}";
+                                oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+                                frmMain.g_oTables.m_oProcessor.CreateHarvestCostsTable(oDataMgr,
+                                    conn, Tables.ProcessorScenarioRun.DefaultHarvestCostsTableName);
+                                oDataMgr.m_strSQL = $@"DROP TABLE {Tables.ProcessorScenarioRun.DefaultTreeVolValSpeciesDiamGroupsTableName}";
+                                oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+                                frmMain.g_oTables.m_oProcessor.CreateTreeVolValSpeciesDiamGroupsTable(oDataMgr,
+                                    conn, Tables.ProcessorScenarioRun.DefaultTreeVolValSpeciesDiamGroupsTableName, true);
+                                oDataMgr.m_strSQL = $@"DROP TABLE {Tables.ProcessorScenarioRun.DefaultAddKcpCpaTableName}";
+                                oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+                                frmMain.g_oTables.m_oProcessorScenarioRun.CreateAdditionalKcpCpaTable(oDataMgr,
+                                    conn, Tables.ProcessorScenarioRun.DefaultAddKcpCpaTableName, false);
+                            }
+                        }
                     }
                 }
             }
