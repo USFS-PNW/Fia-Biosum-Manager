@@ -615,6 +615,33 @@ namespace FIA_Biosum_Manager
                     }
                 }
             }
+            // Drop FVS_CutTree and FVS_InForestTree, if they are using the wrong data types
+            string strField = "";
+            string strDataType = "";
+            string strTreeDb = this.ReferenceProjectDirectory + Tables.FVS.DefaultFVSTreeListDbFile;
+            if (System.IO.File.Exists(strTreeDb))
+            {
+                using (System.Data.SQLite.SQLiteConnection conn = new System.Data.SQLite.SQLiteConnection(oDataMgr.GetConnectionString(strTreeDb)))
+                {
+                    conn.Open();
+                    if (oDataMgr.TableExist(conn, Tables.FVS.DefaultFVSCutTreeTvbcTableName))
+                    {
+                        oDataMgr.getFieldNamesAndDataTypes(conn, "SELECT wood_sg_adj FROM " + Tables.FVS.DefaultFVSCutTreeTvbcTableName + " LIMIT 1",
+                            ref strField, ref strDataType);
+                        if (!strDataType.ToUpper().Equals("SYSTEM.DATA.DOUBLE"))
+                        {
+                            frmMain.g_sbpInfo.Text = "Version Update: Dropping FVS Out tables ...Stand by";
+                            oDataMgr.m_strSQL = $@"DROP TABLE {Tables.FVS.DefaultFVSCutTreeTvbcTableName}";
+                            oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+                            if (oDataMgr.TableExist(conn, Tables.FVS.DefaultFVSInForestTreeTvbcTableName))
+                            {
+                                oDataMgr.m_strSQL = $@"DROP TABLE {Tables.FVS.DefaultFVSInForestTreeTvbcTableName}";
+                                oDataMgr.SqlNonQuery(conn, oDataMgr.m_strSQL);
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         // Method to compare two versions.
