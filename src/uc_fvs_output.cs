@@ -520,10 +520,20 @@ namespace FIA_Biosum_Manager
                     using (System.Data.SQLite.SQLiteConnection conn = new System.Data.SQLite.SQLiteConnection(dbConn))
                     {
                         conn.Open();
-                        if (! SQLite.TableExist(conn, Tables.FVS.DefaultFVSCasesTableName))
+                        if (!SQLite.TableExist(conn, Tables.FVS.DefaultFVSCasesTableName))
                         {
                             MessageBox.Show(m_missingFvsOutDb, "FIA Biosum", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                             return;
+                        }
+                        else
+                        {
+                            string testRunTitle = SQLite.getSingleStringValueFromSQLQuery(conn, $@"select runTitle from {Tables.FVS.DefaultFVSCasesTableName} limit 1", Tables.FVS.DefaultFVSCasesTableName);
+                            string[] arrPieces = testRunTitle.Split('_');
+                            if (arrPieces.Length != 3)
+                            {
+                                MessageBox.Show($@"RunTitle field in FVSOut.db {Tables.FVS.DefaultFVSCasesTableName} table is not formatted correctly. Data cannot be used in BioSum!", "FIA Biosum", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                                return;
+                            }
                         }
                     }
                 }
